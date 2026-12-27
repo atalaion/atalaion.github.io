@@ -31,7 +31,7 @@
   const cartao = (titulo, conteudo, linhas = [], cor) => {
     const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
     if (cor) e.style.setProperty('--c', cor);
-    const cara = el('img', { src: `${RAIZ}img/avatar.png`, width: 40, height: 40, alt: '', className: 'cara' });
+    const cara = el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' });
     return el('div', { className: 'msg' }, cara, el('div', {},
       el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })),
       e, ...linhas.map((l) => el('div', { className: 'comandos-msg' }, ...l))));
@@ -369,7 +369,7 @@
   const resposta = (titulo, cor, ...conteudo) => {
     const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
     e.style.setProperty('--c', cor);
-    return el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/avatar.png`, width: 40, height: 40, alt: '', className: 'cara' }),
+    return el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' }),
       el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })), e));
   };
 
@@ -567,7 +567,7 @@
   };
   /** Texto com as pessoas destacadas, como o Discord faz às menções. */
   const p = (texto) => el('p', {}, ...texto.split(/(@[\p{L}]+)/u).map((x) => (x[0] === '@' ? el('span', { className: 'mencao', textContent: x }) : x)));
-  const mensagem = (...conteudo) => el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/avatar.png`, width: 40, height: 40, alt: '', className: 'cara' }),
+  const mensagem = (...conteudo) => el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' }),
     el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })), ...conteudo));
   const cartao = (cor, titulo, ...conteudo) => {
     const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);

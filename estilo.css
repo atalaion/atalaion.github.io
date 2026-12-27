@@ -83,7 +83,7 @@ main > .faixa, main > .cheia { padding-block: clamp(5rem, 11vw, 10rem); }
 
 /* ---- Topo ---- */
 .topo { position: sticky; top: 1rem; z-index: 5; display: flex; align-items: center; gap: .3rem; width: min(100% - 2rem, 92rem); height: 4.1rem; margin: 1rem auto 0; padding: 0 .7rem 0 1rem; border-radius: 99px; }
-.marca { display: flex; align-items: center; gap: .7rem; font-weight: 650; font-stretch: 112%; font-size: 1.1875rem; text-decoration: none; }
+.marca { display: flex; align-items: center; gap: .7rem; font: 400 1.5rem/1 Marcellus, serif; text-decoration: none; }
 .marca img { border-radius: 50%; }
 .topo > nav { display: flex; margin: 0 auto; }
 .topo > nav a { padding: .5rem .72rem; white-space: nowrap; border-radius: 99px; text-decoration: none; font-weight: 520; }

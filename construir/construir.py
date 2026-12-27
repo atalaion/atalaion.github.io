@@ -230,7 +230,7 @@ def pagina(l):
             f'{"" if i == 0 else " tabindex=-1"}>{inteiro(c)}</button>' for i, (_, _, c, _) in enumerate(GRAFICOS)),
         'figuras': ''.join(
             f'<figure id="g{i}"><figcaption>{t("f_" + g)}</figcaption><div class="discord"><p class="escrito">{escrito(c, o)}</p>'
-            f'<div class="msg"><img class="cara" src="{raiz}img/avatar.png" width="40" height="40" alt="" loading="lazy"><div>'
+            f'<div class="msg"><img class="cara" src="{raiz}img/atalaion.png" width="40" height="40" alt="" loading="lazy"><div>'
             f'<p class="quem"><b>Atalaion</b> <span class="app">APP</span></p>'
             f'<a href="{raiz}img/{l}/{g}.webp"><img class="grafico" src="{raiz}img/{l}/{g}.webp" width="1600" height="{a}" loading="lazy" alt="'
             f'{html.escape(re.sub("<[^>]+>", "", t("f_" + g)))}"></a></div></div></div></figure>'
