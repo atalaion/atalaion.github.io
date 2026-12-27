@@ -10,7 +10,8 @@
   const CANAIS = T.canais.split(',');
   const TAGS = ['LOBOS', 'CORVO', 'FALCÃO', 'MURO', 'FERRO', 'URSO'];
   const TEXTO_TRIBOS = 'Que tribos te interessam? Se escolheres, separo o que ganham do que perdem. Sem nenhuma, aviso de todas as conquistas.';
-  const BOAS_VINDAS = Object.keys(B).find((k) => k.startsWith('Aviso este servidor'));
+  const BOAS_VINDAS = Object.keys(B).find((k) => k.startsWith('Já estou no servidor'));
+  const CONFIGURAR = B['/configurar'];
   const lingua = document.documentElement.lang.slice(0, 2);
   let s;
 
@@ -45,7 +46,7 @@
     : [novo ? null : botao(B['Anterior'], () => ir({ canal: 'mundo', tribos: 'canal' }[s.ecra])), texto];
 
   const ecras = {
-    bemvindo: () => cartao(B['Olá! Eu sou o Atalaion.'], p(f(BOAS_VINDAS)), [[botao(B['Começar'], () => ir('mundo'), 'bom')]]),
+    bemvindo: () => cartao(B['Olá! Eu sou o Atalaion.'], p(f(BOAS_VINDAS, TAGS[0], CONFIGURAR.slice(1))), [[botao(CONFIGURAR, () => ir('mundo'), 'bom')]]),
     mundo: () => {
       const pais = T.mundos.find((m) => m[0] === s.pais);
       return cartao(s.painel ? B['Mundo'] : f('Configuração: passo {0} de {1}', 1, 3),
@@ -90,7 +91,9 @@
       li.classList.toggle('feito', i < n);
       if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
-    topo.textContent = s.painel ? s.canal : CANAIS[2];
+    const privada = s.ecra === 'bemvindo'; // a primeira mensagem não aparece no servidor
+    topo.parentElement.classList.toggle('privada', privada);
+    topo.textContent = privada ? 'Atalaion' : s.painel ? s.canal : CANAIS[2];
     // Quem usa o teclado fica no mesmo sítio, mesmo com o ecrã todo novo.
     const lugares = () => [...caixa.querySelectorAll('select, button, input')];
     const antes = lugares().indexOf(document.activeElement), tipo = document.activeElement?.tagName;

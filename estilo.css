@@ -141,6 +141,7 @@ h1 span { display: inline-block; }
 .discord p { margin: 0; max-width: none; }
 .canal { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; border-bottom: 1px solid #1f2023; font-weight: 600; }
 .canal b::before { content: "# "; color: #949ba4; font-weight: 400; }
+.canal.privada b::before { content: "@ "; }
 .recomecar { padding: .3rem .7rem; border: 0; border-radius: 4px; background: none; color: #b5bac1; font-size: .9375rem; }
 .recomecar:hover { background: #404249; color: #fff; }
 .mensagens { display: flex; flex-direction: column; justify-content: flex-end; gap: 1.1rem; min-height: 27rem; padding: 1.1rem 1rem 1.3rem; }

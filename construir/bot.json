@@ -422,14 +422,14 @@
    "pl": "Przypomni ci o właściwej porze, na przykład o wysłaniu ataku",
    "nl": "Waarschuwt je op tijd, bijvoorbeeld om een aanval te sturen"
   },
-  "Aviso este servidor das conquistas do Tribal Wars, digo quem está a ser atacado e faço gráficos de qualquer tribo ou jogador.\\n\\nFalta escolher o mundo e o canal: são três passos rápidos.": {
-   "en": "I tell this server about Tribal Wars conquests, show who is under attack and chart any tribe or player.\\n\\nAll that's left is picking the world and the channel: three quick steps.",
-   "es": "Aviso a este servidor de las conquistas de Tribal Wars, digo quién está siendo atacado y hago gráficos de cualquier tribu o jugador.\\n\\nFalta elegir el mundo y el canal: son tres pasos rápidos.",
-   "fr": "Je signale à ce serveur les conquêtes de Tribal Wars, je dis qui est attaqué et je trace les graphiques de toute tribu ou tout joueur.\\n\\nIl reste à choisir le monde et le salon : trois étapes rapides.",
-   "de": "Ich melde diesem Server Eroberungen in Tribal Wars, zeige, wer angegriffen wird, und zeichne Diagramme zu jedem Stamm und Spieler.\\n\\nEs fehlen nur noch Welt und Kanal: drei schnelle Schritte.",
-   "it": "Segnalo a questo server le conquiste di Tribal Wars, dico chi è sotto attacco e faccio grafici di ogni tribù o giocatore.\\n\\nManca solo scegliere il mondo e il canale: tre passi veloci.",
-   "pl": "Powiadamiam ten serwer o podbojach w Plemionach, mówię, kto jest atakowany, i rysuję wykresy każdego plemienia i gracza.\\n\\nWystarczy wybrać świat i kanał: trzy szybkie kroki.",
-   "nl": "Ik meld veroveringen in Tribal Wars op deze server, laat zien wie wordt aangevallen en maak grafieken van elke stam of speler.\\n\\nKies alleen nog de wereld en het kanaal: drie snelle stappen."
+  "Já estou no servidor {0} e não escrevi lá nada.\\n\\nPara me configurares, escreve /{1} em qualquer canal desse servidor, mesmo num privado: só tu vês as respostas.\\n\\nOs avisos só começam quando acabares, e só no canal que escolheres.": {
+   "en": "I'm now on the server {0} and haven't posted anything there.\\n\\nTo set me up, type /{1} in any channel on that server, even a private one: only you see the replies.\\n\\nAlerts only start once you finish, and only in the channel you pick.",
+   "es": "Ya estoy en el servidor {0} y no he escrito nada allí.\\n\\nPara configurarme, escribe /{1} en cualquier canal de ese servidor, incluso en uno privado: solo tú ves las respuestas.\\n\\nLos avisos solo empiezan cuando termines, y solo en el canal que elijas.",
+   "fr": "Je suis maintenant sur le serveur {0} et je n'y ai rien écrit.\\n\\nPour me configurer, écris /{1} dans n'importe quel salon de ce serveur, même privé : toi seul vois les réponses.\\n\\nLes alertes ne commencent que lorsque tu as terminé, et seulement dans le salon que tu choisis.",
+   "de": "Ich bin jetzt auf dem Server {0} und habe dort nichts geschrieben.\\n\\nUm mich einzurichten, schreib /{1} in einen beliebigen Kanal dieses Servers, auch in einen privaten: Nur du siehst die Antworten.\\n\\nMeldungen kommen erst, wenn du fertig bist, und nur in dem Kanal, den du auswählst.",
+   "it": "Sono nel server {0} e non ci ho scritto nulla.\\n\\nPer configurarmi, scrivi /{1} in qualsiasi canale di quel server, anche privato: le risposte le vedi solo tu.\\n\\nGli avvisi iniziano solo quando hai finito, e solo nel canale che scegli.",
+   "pl": "Jestem już na serwerze {0} i nic tam nie napisałem.\\n\\nAby mnie skonfigurować, wpisz /{1} na dowolnym kanale tego serwera, także prywatnym: odpowiedzi widzisz tylko ty.\\n\\nPowiadomienia zaczną się dopiero, gdy skończysz, i tylko na wybranym kanale.",
+   "nl": "Ik ben nu op de server {0} en heb daar niets geschreven.\\n\\nTyp /{1} in een willekeurig kanaal van die server om me in te stellen, ook in een privékanaal: alleen jij ziet de antwoorden.\\n\\nMeldingen beginnen pas als je klaar bent, en alleen in het kanaal dat je kiest."
   },
   "Batedor": {
    "en": "Scout",

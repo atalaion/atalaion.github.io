@@ -259,7 +259,7 @@ def pagina(l):
                    ('mensagem', '/mensagem criar', [('quando', '9:00'), ('texto', re.sub(r'\[(\w+)\]', lambda m: '{' + opcao(m[1]) + '}', textos['tr_msg'][l])),
                                                    ('repetir', do_bot('Todos os dias'))]))},
                'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
-               'bot': {k: do_bot(k) for k in bot['textos'] if k[0] != '/' and k not in bot['descricoes'].values()}},
+               'bot': {k: do_bot(k) for k in bot['textos'] if k == '/configurar' or k[0] != '/' and k not in bot['descricoes'].values()}},
             ensure_ascii=False).replace('<', '\\u003c'),
     }
     def trocar(m):
