@@ -57,7 +57,41 @@ PREFIXOS = '''"tribalwars.com.pt": "pt" "tribalwars.com.br": "br" "tribalwars.ne
 "plemiona.pl": "pl" "divokekmeny.cz": "cs" "divoke-kmene.sk": "sk" "triburile.ro": "ro" "klanhaboru.hu": "hu" "fyletikesmaxes.gr": "gr"
 "klanlar.org": "tr" "tribalwars.ae": "ae" "tribalwars.works": "master"'''
 
+# Exemplos de cada comando: opções separadas por ';', '=valor' muda o valor de VALOR e '#n' escolhe da lista do Discord
+VALOR = {'tribo': 'LOBOS', 'tribo1': 'LOBOS', 'tribo2': 'CORVO', 'tribo3': 'FALCÃO', 'jogador': 'Viriato', 'jogador1': 'Viriato', 'jogador2': 'Aldonça',
+         'jogador3': 'Soeiro', 'tribos': 'LOBOS, CORVO', 'horas': '24', 'dias': '30', 'pagina': '2', 'coordenadas': '500|500', 'origem': '500|500',
+         'destino': '512|467', 'chegada': '14:05:30', 'quando': '20:00', 'ate': '22:00', 'raio': '30', 'quantidade': '20000', 'minimo': '5', 'nome': 'OD',
+         'formula': '(oda + odd) / aldeias', 'horizontal': 'pontos', 'vertical': 'oda + odd', 'alvo': 'LOBOS', 'numero': '1', 'combates': '50000'}
+EXEMPLOS_DE = {
+    'tribos': ['', 'pagina', 'mundo'], 'tribo': ['tribo', 'tribo;mundo'], 'jogador': ['jogador', 'jogador;mundo'],
+    'comparar tribos': ['tribo1;tribo2', 'tribo1;tribo2;tribo3'], 'comparar jogadores': ['jogador1;jogador2', 'jogador1;jogador2;jogador3'],
+    'top': ['categoria#0', 'categoria#1;horas', 'categoria#2;horas=168;tribos'],
+    'mapa tribos': ['', 'tribo1', 'tribo1;tribo2;tribo3'], 'mapa jogadores': ['', 'jogador1;jogador2'],
+    'grafico tribos': ['medida#0;tribo1', 'medida#1;tribo1;tribo2;dias=90'], 'grafico jogadores': ['medida#0;jogador1', 'medida#1;jogador1;jogador2;dias=90'],
+    'ataques': ['', 'horas=6', 'horas=48;tribos'], 'tempos': ['origem;destino', 'origem;destino;chegada'],
+    'chegadas colar': ['', 'ficheiro'], 'chegadas lista': [''], 'chegadas apagar': ['', 'todos'],
+    'tropas colar': ['', 'partilhar', 'ficheiro;partilhar'], 'tropas tribo': [''], 'tropas apagar': [''], 'tropas acesso': ['cargo', ''],
+    'script ligar': ['aceito'], 'script desligar': [''], 'alvos': ['coordenadas', 'coordenadas;tipo#1;raio'],
+    'lembrete': ['quando=45m;texto', 'quando=24/12 08:00;texto'], 'relatorio': ['link'], 'correio': ['tribos=LOBOS', 'tribos'], 'aldeia': ['coordenadas'],
+    'resumo': ['', 'horas=48;tribos'], 'continentes': ['', 'tribo'],
+    'metrica ranking': ['formula', 'formula;entre#1', 'formula=oda_7d / aldeias;tribos;minimo'],
+    'metrica evolucao': ['formula;tribo1;tribo2', 'formula=pontos / aldeias;jogador1;dias=90'],
+    'metrica criar': ['nome;formula', 'nome;formula;entre#1;resumo'], 'metrica apagar': ['nome'], 'metrica lista': [''],
+    'dispersao': ['horizontal;vertical', 'horizontal;vertical;tribos'], 'guerra': ['tribo1;tribo2', 'tribo1;tribo2;dias=90'],
+    'atividade': ['tribo', 'jogador', 'tribo;tipo#1;dias=90'], 'operacao': ['quando;texto', 'quando;texto;cargo'],
+    'reserva fazer': ['coordenadas', 'coordenadas;dias=5'], 'reserva lista': [''], 'reserva largar': ['coordenadas'],
+    'apoio': ['coordenadas;quantidade', 'coordenadas;quantidade;ate'],
+    'mensagem criar': ['quando;texto', 'quando=9:00;texto=*;repetir#1', 'quando;texto;antes;cargo;canal'], 'mensagem lista': [''],
+    'mensagem pausar': ['numero'], 'mensagem retomar': ['numero'], 'mensagem apagar': ['numero'], 'mensagem dados': [''],
+    'vigiar tribo': ['tribo', 'tribo;barbaras=False;internas=False', 'tribo;combates'], 'vigiar jogador': ['jogador', 'jogador;combates'],
+    'vigiar lista': [''], 'vigiar remover': ['alvo'], 'canal': ['mundo', ''], 'diagnostico': ['', 'canal'], 'versao': [''], 'ajuda': [''], 'configurar': ['']}
+DOMINIO = {'pt': 'tribalwars.com.pt', 'en': 'tribalwars.net', 'es': 'guerrastribales.es', 'fr': 'guerretribale.fr', 'de': 'die-staemme.de',
+           'it': 'tribals.it', 'pl': 'plemiona.pl', 'nl': 'tribalwars.nl'}
+
 bot = json.loads((AQUI / 'bot.json').read_text('utf8'))
+comandos = json.loads((AQUI / 'comandos.json').read_text('utf8'))  # vem do BotTest do bot (target/comandos.json)
+NOMES = {x['id']: x['n'] for c in comandos.values() for v in c['v'] for x in (*([v] if v['id'] else []), *v['o'])}
+DO_SCRIPT = {l: json.loads(j) for l, j in re.findall(r'^    (\w\w): (\{.*\}),?$', (AQUI.parent / 'atalaion.user.js').read_text('utf8'), re.M)}
 modelo = (AQUI / 'modelo.html').read_text('utf8')
 # A versão no endereço evita que uma página nova apanhe o estilo ou o código antigos guardados no navegador.
 modelo = re.sub(r'(?<=\{\{raiz\}\})(\w+\.(?:js|css))(?=")', lambda m: f'{m[1]}?v={zlib.crc32((AQUI.parent / m[1]).read_bytes().replace(bytes([13]), b"")):08x}', modelo)
@@ -90,7 +124,9 @@ def pagina(l):
         return texto if l == 'pt' else bot['textos'][texto][l]
 
     def comando(nome):
-        return '/' + (nome if l == 'pt' else bot['textos']['/' + nome][l].lstrip('/'))
+        if nome in comandos:
+            return '/' + comandos[nome]['n'][l]
+        return '/' + (nome if l == 'pt' else NOMES[nome][l] if nome in NOMES else bot['textos']['/' + nome][l].lstrip('/'))
 
     def formula(f):
         return re.sub(r'[a-z]+(?=_|\b)', lambda m: VALORES[m[0]].split()[ORDEM.index(l)] if m[0] in VALORES else m[0], f)
@@ -111,6 +147,65 @@ def pagina(l):
         s = re.sub(r'\{-(\w+)\}', lambda m: f'<b>{opcao(m[1])}</b>', s)
         return re.sub(r'\{/([\w ]+)\}', lambda m: f'<code>{inteiro("/" + m[1])}</code>', s)
 
+    mundo = l + '1'
+
+    def valor(o, dado):
+        if o.get('c') and dado[:1] == '#':
+            return o['c'][int(dado[1:])][l]
+        if o['t'] == 5:
+            return dado or 'True'
+        if dado == '*':
+            return re.sub(r'\[(\w+)\]', lambda m: '{' + opcao(m[1]) + '}', textos['tr_msg'][l])
+        base = {'mundo': mundo, 'texto': textos['tr_op'][l], 'ficheiro': 'page.txt', 'link': f'https://{mundo}.{DOMINIO[l]}/public_report/…',
+                'cargo': '@' + do_bot('Defesa'), 'canal': '#' + textos['canais'][l].split(',')[1]}
+        v = dado or base.get(o['id']) or VALOR[o['id']]
+        return formula(v) if o['id'] in ('formula', 'horizontal', 'vertical') else v
+
+    def aceita(o):
+        if o.get('c'):
+            return ' / '.join(c[l] for c in o['c'])
+        if 'min' in o and o['max'] < 2 ** 31 - 1:
+            return f"{o['min']}–{o['max']:,}".replace(',', ' ')
+        return {5: 'True / False', 11: '.txt'}.get(o['t'], '')
+
+    def variante(c, v):
+        nome = '/' + c['n'][l] + (' ' + v['n'][l] if v['id'] else '')
+        caminho = next(k for k, x in comandos.items() if x is c) + (' ' + v['id'] if v['id'] else '')
+        s = '<div class="variante">' + (f'<h4>{nome}</h4><p>{html.escape(v["d"][l])}</p>' if v['id'] else '')
+        # tribo2, tribo3, tribo4… são a mesma coisa: uma linha só
+        linhas = []
+        for o in v['o']:
+            base = o['id'].rstrip('0123456789')
+            if linhas and base != o['id'] and linhas[-1][0] == base and linhas[-1][1]['r'] == o['r']:
+                linhas[-1][2] = o
+            else:
+                linhas.append([base, o, None])
+        if linhas:
+            s += '<ul class="parametros">' + ''.join(
+                f'<li{" class=obr" if o["r"] else ""}><code>{o["n"][l]}{" … " + fim["n"][l] if fim else ""}</code><span>{html.escape(o["d"][l])}'
+                + (f'<i>{html.escape(aceita(o))}</i>' if aceita(o) else '') + f'</span><small>{t("p_obr" if o["r"] else "p_opc")}</small></li>'
+                for _, o, fim in linhas) + '</ul>'
+        else:
+            s += f'<p class="nota">{t("p_nada")}</p>'
+        porid = {o['id']: o for o in v['o']}
+        s += (f'<p class="dica">{t("p_ex")}</p>' if v is c['v'][0] else '') + '<div class="exemplos-cmd">'
+        for e in EXEMPLOS_DE[caminho]:
+            usadas, partes_ = [], ''
+            for x in filter(None, e.split(';')):
+                k = re.match(r'\w+', x)[0]
+                dado = x[len(k):]
+                usadas.append(k)
+                partes_ += f' <span><i>{porid[k]["n"][l]}:</i> {html.escape(valor(porid[k], dado.removeprefix("=")))}</span>'
+            assert all(o['id'] in usadas for o in v['o'] if o['r']), (caminho, e)
+            s += f'<button type="button"><b>{nome}</b>{partes_}</button>'
+        return s + '</div></div>'
+
+    def ficha(c):
+        c = comandos[c]
+        return (f'<details class="cmd"><summary><b>/{c["n"][l]}</b><span>{html.escape(c["d"][l])}'
+                + (f' <small>{t("p_gere")}</small>' if c['gere'] else '') + '</span></summary><div class="aberto">'
+                + ''.join(variante(c, v) for v in c['v']) + '</div></details>')
+
     raiz = '' if l == 'pt' else '../'
     endereco = lambda x: SITE + ('' if x == 'pt' else x + '/')
     daqui = lambda x: raiz + ('' if x == 'pt' else x + '/') or './'
@@ -123,9 +218,7 @@ def pagina(l):
                            f' data-esta="{html.escape(textos["esta"][x])}">{n}</a>' for x, n in LINGUAS.items()),
         'mercados': ''.join(f'<li><span>{d}</span> <b>{n}</b></li>' for d, n in MERCADOS),
         'comandos': ''.join(
-            f'<div><h3>{t(g)}</h3><dl>' + ''.join(
-                f'<div><dt>{comando(c)}</dt><dd>{html.escape(do_bot(bot["descricoes"][c]))}</dd></div>' for c in cs)
-            + '</dl></div>' for g, cs in COMANDOS)
+            f'<div><h3>{t(g)}</h3><div>' + ''.join(ficha(c) for c in cs) + '</div></div>' for g, cs in COMANDOS)
         + f'<div><h3>{t("c_auto")}</h3><dl>' + ''.join(
             f'<div><dt>{do_bot(n[1:]) if n[0] == "=" else t(n)}</dt><dd>{t(x)}</dd></div>' for n, x in AUTOMATICO) + '</dl></div>',
         'comparacao': comparacao(t), 'b_ataques': do_bot('Ataques a chegar'), 'b_tropas': do_bot('As tuas tropas'),
@@ -154,10 +247,12 @@ def pagina(l):
                             for m, us in UNIDADES),
         'json': json.dumps(
             {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas', 'tr_op', 'tr_tu', 'tr_msg')}
+            | {'script': DO_SCRIPT[l], 'dominio': DOMINIO[l], 'mundo': mundo}
             | {'valores': {k: v.split() for k, v in VALORES.items()},
                'ficheiro': opcao('ficheiro'),
                'nomes': {k: opcao(k) for k in ('lugar', 'pontos', 'conquistas', 'perdas')},
                'escritos': {k: escrito(c, o) for k, c, o in (
+                   ('script', '/script ligar', [('aceito', 'True')]), ('soma', '/tropas tribo', []),
                    ('operacao', '/operacao', [('quando', '21:00'), ('texto', textos['tr_op'][l])]),
                    ('reserva', '/reserva fazer', [('coordenadas', '512|467')]),
                    ('apoio', '/apoio', [('coordenadas', '498|503'), ('quantidade', '20000')]),

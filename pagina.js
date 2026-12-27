@@ -111,10 +111,16 @@
     let algum = false;
     for (const g of document.querySelectorAll('.grupos > div')) {
       let ha = false;
-      for (const l of g.querySelectorAll('dl > div')) { l.hidden = !simples(l.textContent).includes(p); ha ||= !l.hidden; }
+      for (const l of g.querySelectorAll('dl > div, .cmd')) { l.hidden = !simples(l.textContent).includes(p); ha ||= !l.hidden; }
       g.hidden = !ha; algum ||= ha;
     }
     document.querySelector('.nada').hidden = algum;
+  });
+  document.querySelector('.grupos').addEventListener('click', async (e) => {
+    const b = e.target.closest('.exemplos-cmd button');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.textContent.replace(/\s+/g, ' ').trim()); } catch { return; }
+    b.dataset.feito = T.copiado; setTimeout(() => { delete b.dataset.feito; }, 1600);
   });
 }
 

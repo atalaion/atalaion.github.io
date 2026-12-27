@@ -2,7 +2,7 @@
 // @name         Atalaion: ataques e tropas para o Discord
 // @name:en      Atalaion: incomings and troops to Discord
 // @namespace    https://atalaion.github.io/
-// @version      1.1.0
+// @version      1.1.1
 // @description  Envia ao bot Atalaion os ataques a chegar e as tropas das páginas que abrires. As regras do jogo proíbem userscripts: usas por tua conta e risco.
 // @description:en  Sends incoming attacks and troops from the pages you open to the Atalaion bot. The game's rules forbid userscripts: use at your own risk.
 // @homepageURL  https://atalaion.github.io/#script
@@ -119,9 +119,9 @@
   const caixa = document.createElement('div');
   const raiz = caixa.attachShadow({ mode: 'closed' });
   raiz.innerHTML = '<style>:host{position:fixed;right:16px;bottom:48px;z-index:99999}'
-    + 'section{width:250px;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:#0b1a24;color:#e8eef2;'
-    + 'font:13px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px #0008}b{display:block;color:#f0c36a}p{margin:4px 0 0;white-space:pre-line}'
-    + 'button{margin-top:9px;padding:7px 12px;border:0;border-radius:8px;background:#f0c36a;color:#0b1a24;font:600 13px system-ui,sans-serif;cursor:pointer}'
+    + 'section{width:250px;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:#121215;color:#ececf0;'
+    + 'font:13px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px #0008}b{display:block;color:#dcc59c}p{margin:4px 0 0;white-space:pre-line}'
+    + 'button{margin-top:9px;padding:7px 12px;border:0;border-radius:8px;background:#f5f5f7;color:#0c0c0e;font:600 13px system-ui,sans-serif;cursor:pointer}'
     + 'button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>'
     + '<section><b>Atalaion</b><p role="status" hidden></p><button type="button"></button></section>';
   const estado = raiz.querySelector('p');

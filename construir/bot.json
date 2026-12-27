@@ -1897,6 +1897,60 @@
    "it": "Messaggi programmati",
    "pl": "Zaplanowane wiadomości",
    "nl": "Geplande berichten"
+  },
+  "O teu código": {
+   "en": "Your code",
+   "es": "Tu código",
+   "fr": "Ton code",
+   "de": "Dein Code",
+   "it": "Il tuo codice",
+   "pl": "Twój kod",
+   "nl": "Jouw code"
+  },
+  "Tropas da tribo": {
+   "en": "Tribe troops",
+   "es": "Tropas de la tribu",
+   "fr": "Troupes de la tribu",
+   "de": "Truppen des Stammes",
+   "it": "Truppe della tribù",
+   "pl": "Wojska plemienia",
+   "nl": "Troepen van de stam"
+  },
+  "Partilharam {0}, a mais antiga {1}: {2}": {
+   "en": "{0} shared, the oldest {1}: {2}",
+   "es": "Han compartido {0}, la más antigua {1}: {2}",
+   "fr": "{0} ont partagé, le plus ancien {1} : {2}",
+   "de": "{0} haben geteilt, am ältesten {1}: {2}",
+   "it": "Hanno condiviso in {0}, la più vecchia {1}: {2}",
+   "pl": "Udostępniło: {0}, najstarsze {1}: {2}",
+   "nl": "{0} hebben gedeeld, de oudste {1}: {2}"
+  },
+  "Somadas às da tribo durante {0} dias": {
+   "en": "Added to the tribe’s for {0} days",
+   "es": "Sumadas a las de la tribu durante {0} días",
+   "fr": "Ajoutées à celles de la tribu pendant {0} jours",
+   "de": "{0} Tage lang beim Stamm mitgezählt",
+   "it": "Sommate a quelle della tribù per {0} giorni",
+   "pl": "Dodane do plemiennych na {0} dni",
+   "nl": "{0} dagen meegeteld bij de stam"
+  },
+  "Cada partilha dura {0} dias": {
+   "en": "Each share lasts {0} days",
+   "es": "Cada aportación dura {0} días",
+   "fr": "Chaque partage dure {0} jours",
+   "de": "Jede Freigabe gilt {0} Tage",
+   "it": "Ogni condivisione dura {0} giorni",
+   "pl": "Każde udostępnienie trwa {0} dni",
+   "nl": "Elke deling blijft {0} dagen staan"
+  },
+  "Os ataques vão para este canal. Não mostres o código a ninguém: quem o tiver escreve aqui em teu nome. O anterior deixou de servir.": {
+   "en": "Attacks go to this channel. Show the code to no one: whoever has it can post here in your name. The previous one no longer works.",
+   "es": "Los ataques van a este canal. No enseñes el código a nadie: quien lo tenga escribe aquí en tu nombre. El anterior ya no sirve.",
+   "fr": "Les attaques arrivent dans ce salon. Ne montre le code à personne : qui l’a peut écrire ici en ton nom. Le précédent ne fonctionne plus.",
+   "de": "Die Angriffe kommen in diesen Kanal. Zeig den Code niemandem: Wer ihn hat, schreibt hier in deinem Namen. Der vorherige ist ungültig.",
+   "it": "Gli attacchi arrivano in questo canale. Non mostrare il codice a nessuno: chi ce l’ha scrive qui a tuo nome. Il precedente non funziona più.",
+   "pl": "Ataki trafiają na ten kanał. Nikomu nie pokazuj kodu: kto go ma, pisze tu w twoim imieniu. Poprzedni już nie działa.",
+   "nl": "De aanvallen komen in dit kanaal. Laat de code aan niemand zien: wie hem heeft, schrijft hier namens jou. De vorige werkt niet meer."
   }
  }
 }

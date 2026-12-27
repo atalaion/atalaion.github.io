@@ -9,9 +9,9 @@ const MINIMO = 235; // primeira coordenada do jogo que aparece no mapa
 const CAMPOS = 530; // campos por lado
 const MEIO = CAMPOS / 2;
 const TRIBOS = [, , , 'LOBOS', 'CORVO', 'FALCÃO', 'MURO', 'FERRO', 'URSO'];
-const CORES = [null, null, null, '#ffc861', '#7fb4ff', '#ff5f56', '#c08cff', '#4fdcbb', '#ff9550'];
-const DE_DIA = ['#000000', '#b79aa0', '#7d5a63', '#a86f00', '#1566b8', '#bd2b20', '#6a3fc4', '#0b7f6a', '#b85210'];
-const DE_NOITE = ['#000000', '#6d4450', '#d9b7ae', ...CORES.slice(3)];
+const CORES = [null, null, null, '#ecd3a2', '#a9c2e2', '#dc8f88', '#b7b2d9', '#a3cbc3', '#cba88b'];
+const DE_DIA = ['#000000', '#b4b5bd', '#7c7d87', '#8a6a2c', '#3f6796', '#a2463f', '#635aa0', '#3b7a70', '#8d5e3a'];
+const DE_NOITE = ['#000000', '#42434b', '#9ea0ab', ...CORES.slice(3)];
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
 /* ---- O mundo: um byte por campo, com o tipo em baixo e o tamanho da aldeia em cima.
@@ -47,13 +47,14 @@ float linha(float passo, float grossura) {
 void main() {
   float d = length(m), borda = smoothstep(300., 190., d), chegou = smoothstep(onda, onda - 40., d);
   vec4 t = texture(territorio, m / ${CAMPOS}. + .5);
+  t.rgb = mix(vec3(dot(t.rgb, vec3(.34))), t.rgb, .38);
   float crista = exp(-pow((d - onda) / 14., 2.));
   float perto = smoothstep(260., 40., distance(m, olho));
   float g = linha(100., 1.6) * .34 + linha(10., 1.2) * .1 * perto;
-  vec3 tinta = mix(vec3(.95, .62, .52), vec3(.36, .12, .18), dia);
+  vec3 tinta = mix(vec3(.66, .69, .77), vec3(.2, .2, .24), dia);
   vec4 c = t * mix(.3, .38, dia) * chegou + vec4(tinta, 1.) * (g * chegou + crista * .4);
   float f = feixe(m) * chegou;
-  c = c * (1. + f * 1.6 * (1. - dia)) + vec4(mix(vec3(1., .74, .4), vec3(.72, .4, .1), dia), mix(0., .8, dia)) * f * mix(.4, .2, dia);
+  c = c * (1. + f * 1.6 * (1. - dia)) + vec4(mix(vec3(.96, .94, .9), vec3(.3, .3, .34), dia), mix(0., .8, dia)) * f * mix(.26, .12, dia);
   cor = c * borda * luz;
 }`];
 
@@ -71,7 +72,7 @@ void main() {
   float a = min(1., s * s * .8 + .12) * (chegou * brilho + crista * 1.6) * (brava ? .55 : 1.) * smoothstep(300., 250., r) * luz;
   float f = feixe(p) * chegou * (1. - dia);
   a = min(1., a * (1. + f * 1.5));
-  v = vec4(mix(cores[int(d.x)], vec3(1., .93, .8), min(1., crista * .5 * (1. - dia) + f * .45)), a);
+  v = vec4(mix(cores[int(d.x)], vec3(1.), min(1., crista * .5 * (1. - dia) + f * .45)), a);
   nitido = smoothstep(2., 7., s);
 }`, `#version 300 es
 precision highp float; in vec4 v; in float nitido; out vec4 cor; uniform float dia;
@@ -229,15 +230,15 @@ function legendar() {
   const ppp = Math.min(devicePixelRatio || 1, 2);
   if (letras.width !== Math.round(largo * ppp) || letras.height !== Math.round(alto * ppp)) { letras.width = Math.round(largo * ppp); letras.height = Math.round(alto * ppp); }
   caneta.setTransform(ppp, 0, 0, ppp, 0, 0); caneta.clearRect(0, 0, largo, alto); letrasSujas = true;
-  caneta.font = '600 13px Archivo, sans-serif'; caneta.fillStyle = noite() ? 'rgba(248,222,205,.75)' : 'rgba(60,16,30,.75)';
+  caneta.font = '600 13px Archivo, sans-serif'; caneta.fillStyle = noite() ? 'rgba(232,233,238,.75)' : 'rgba(24,24,28,.75)';
   for (const [nome, [x, z]] of alvos) {
     const p = noEcra(x, 0, z);
     if (!p) continue;
     caneta.strokeStyle = noite() ? '#ff8d93' : '#a3212a'; caneta.lineWidth = 2;
     caneta.beginPath(); caneta.arc(p[0], p[1], 13, 0, 7); caneta.stroke();
     caneta.font = '650 15px Archivo, sans-serif'; caneta.lineWidth = 5; caneta.lineJoin = 'round';
-    caneta.strokeStyle = noite() ? 'rgba(21,6,12,.85)' : 'rgba(253,248,247,.9)'; caneta.strokeText(nome, p[0] + 20, p[1] + 5);
-    caneta.fillStyle = noite() ? '#fff' : '#2b0b15'; caneta.fillText(nome, p[0] + 20, p[1] + 5);
+    caneta.strokeStyle = noite() ? 'rgba(7,7,8,.85)' : 'rgba(255,255,255,.9)'; caneta.strokeText(nome, p[0] + 20, p[1] + 5);
+    caneta.fillStyle = noite() ? '#fff' : '#111114'; caneta.fillText(nome, p[0] + 20, p[1] + 5);
   }
   if (!explorando) return;
   for (let x = 2; x < 8; x++) for (let y = 2; y < 8; y++) {
@@ -246,7 +247,7 @@ function legendar() {
   }
   if (escolhida >= 0) {
     const p = noEcra(escolhida % CAMPOS + .5 - MEIO, 0, Math.floor(escolhida / CAMPOS) + .5 - MEIO);
-    if (p) { caneta.strokeStyle = noite() ? '#fff' : '#2b0b15'; caneta.lineWidth = 2; caneta.beginPath(); caneta.arc(p[0], p[1], Math.max(9, alto / 2 / ABERTURA / camara.longe), 0, 7); caneta.stroke(); }
+    if (p) { caneta.strokeStyle = noite() ? '#fff' : '#111114'; caneta.lineWidth = 2; caneta.beginPath(); caneta.arc(p[0], p[1], Math.max(9, alto / 2 / ABERTURA / camara.longe), 0, 7); caneta.stroke(); }
   }
 }
 
@@ -289,9 +290,9 @@ function animarAtaques(agora) {
   quantas = 0;
   const cores = noite() ? DE_NOITE : DE_DIA, luz = Math.max(.35, camara.luz);
   if (onda > 30) { // a atalaia: uma coluna de luz no centro do mundo, com a chama em cima
-    const c = rgb(noite() ? '#ffd48a' : '#a8541a'), treme = semMovimento.matches ? 1 : .88 + .12 * Math.sin(agora / 170) * Math.sin(agora / 410);
+    const c = rgb(noite() ? '#f4e3c2' : '#5a4a2a'), treme = semMovimento.matches ? 1 : .88 + .12 * Math.sin(agora / 170) * Math.sin(agora / 410);
     for (let k = 0; k < 150; k++) faisca(0, k * .26, 0, 1.7 - k * .004, c, (.06 + k / 420) * luz);
-    faisca(0, 39, 0, 24 * treme, c, .7 * luz); faisca(0, 39, 0, 7, noite() ? [1, .97, .88] : c, luz);
+    faisca(0, 39, 0, 24 * treme, c, .7 * luz); faisca(0, 39, 0, 7, noite() ? [1, 1, 1] : c, luz);
   }
   if (!semMovimento.matches && onda > 330 && agora > proximoAtaque && ataques.length < 9) {
     const s = sortear();
