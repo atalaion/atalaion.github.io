@@ -1978,6 +1978,114 @@
    "it": "{0} punti",
    "pl": "Punkty: {0}",
    "nl": "{0} punten"
+  },
+  "Aspeto dos avisos": {
+   "en": "Alert layout",
+   "es": "Aspecto de los avisos",
+   "fr": "Aspect des alertes",
+   "de": "Aussehen der Meldungen",
+   "it": "Aspetto degli avvisi",
+   "pl": "Wygląd powiadomień",
+   "nl": "Uiterlijk van meldingen"
+  },
+  "Mapa da zona": {
+   "en": "Map of the area",
+   "es": "Mapa de la zona",
+   "fr": "Carte de la zone",
+   "de": "Karte der Gegend",
+   "it": "Mappa della zona",
+   "pl": "Mapa okolicy",
+   "nl": "Kaart van het gebied"
+  },
+  "Pontos da aldeia": {
+   "en": "Village points",
+   "es": "Puntos del pueblo",
+   "fr": "Points du village",
+   "de": "Punkte des Dorfes",
+   "it": "Punti del villaggio",
+   "pl": "Punkty wioski",
+   "nl": "Punten van het dorp"
+  },
+  "Pontos de jogadores e tribos": {
+   "en": "Player and tribe points",
+   "es": "Puntos de jugadores y tribus",
+   "fr": "Points des joueurs et des tribus",
+   "de": "Punkte der Spieler und Stämme",
+   "it": "Punti di giocatori e tribù",
+   "pl": "Punkty graczy i plemion",
+   "nl": "Punten van spelers en stammen"
+  },
+  "Conquistas seguidas em 24 h": {
+   "en": "Conquest streak in 24 h",
+   "es": "Racha de conquistas en 24 h",
+   "fr": "Série de conquêtes en 24 h",
+   "de": "Eroberungsserie in 24 Std.",
+   "it": "Serie di conquiste in 24 h",
+   "pl": "Seria podbojów w 24 h",
+   "nl": "Reeks veroveringen in 24 u"
+  },
+  "Cartão grande para uma só conquista": {
+   "en": "Large card for a single conquest",
+   "es": "Tarjeta grande para una sola conquista",
+   "fr": "Fiche détaillée pour une seule conquête",
+   "de": "Ausführliche Ansicht bei nur einer Eroberung",
+   "it": "Scheda grande per una sola conquista",
+   "pl": "Duża karta dla jednego podboju",
+   "nl": "Uitgebreide weergave bij één verovering"
+  },
+  "Som da notificação": {
+   "en": "Notification sound",
+   "es": "Sonido de la notificación",
+   "fr": "Son de la notification",
+   "de": "Ton der Benachrichtigung",
+   "it": "Suono della notifica",
+   "pl": "Dźwięk powiadomienia",
+   "nl": "Geluid van de melding"
+  },
+  "tudo": {
+   "en": "everything",
+   "es": "todo",
+   "fr": "tout",
+   "de": "alles",
+   "it": "tutto",
+   "pl": "wszystko",
+   "nl": "alles"
+  },
+  "tudo menos: {0}": {
+   "en": "everything except: {0}",
+   "es": "todo menos: {0}",
+   "fr": "tout sauf : {0}",
+   "de": "alles außer: {0}",
+   "it": "tutto tranne: {0}",
+   "pl": "wszystko oprócz: {0}",
+   "nl": "alles behalve: {0}"
+  },
+  "Ver exemplo": {
+   "en": "See an example",
+   "es": "Ver un ejemplo",
+   "fr": "Voir un exemple",
+   "de": "Beispiel ansehen",
+   "it": "Vedi un esempio",
+   "pl": "Zobacz przykład",
+   "nl": "Voorbeeld bekijken"
+  },
+  "Aldeia conquistada": {
+   "en": "Conquered village",
+   "es": "Pueblo conquistado",
+   "fr": "Village conquis",
+   "de": "Erobertes Dorf",
+   "it": "Villaggio conquistato",
+   "pl": "Podbita wioska",
+   "nl": "Veroverd dorp"
+  },
+  "Marca o que queres ver em cada aviso de conquista. Vale também para os canais do /{0}.\\n\\nSem som, o aviso chega na mesma, mas calado. Uma perda que chama um cargo toca sempre.": {
+   "en": "Tick what you want to see in each conquest alert. This also applies to /{0} channels.\\n\\nWithout sound, the alert still arrives, just silently. A loss that pings a role always makes a sound.",
+   "es": "Marca lo que quieres ver en cada aviso de conquista. Vale también para los canales de /{0}.\\n\\nSin sonido, el aviso llega igual, pero en silencio. Una pérdida que llama a un rol siempre suena.",
+   "fr": "Coche ce que tu veux voir dans chaque alerte de conquête. Cela vaut aussi pour les salons de /{0}.\\n\\nSans le son, l’alerte arrive quand même, mais en silence. Une perte qui appelle un rôle sonne toujours.",
+   "de": "Markiere, was du in jeder Eroberungsmeldung sehen willst. Das gilt auch für die Kanäle von /{0}.\\n\\nOhne Ton kommt die Meldung trotzdem, nur lautlos. Ein Verlust, der eine Rolle ruft, macht immer Ton.",
+   "it": "Segna cosa vuoi vedere in ogni avviso di conquista. Vale anche per i canali di /{0}.\\n\\nSenza suono, l’avviso arriva lo stesso, ma in silenzio. Una perdita che chiama un ruolo suona sempre.",
+   "pl": "Zaznacz, co chcesz widzieć w każdym powiadomieniu o podboju. Dotyczy to też kanałów /{0}.\\n\\nBez dźwięku powiadomienie i tak przyjdzie, tylko po cichu. Strata, która wzywa rolę, zawsze ma dźwięk.",
+   "nl": "Vink aan wat je in elke veroveringsmelding wilt zien. Dit geldt ook voor de kanalen van /{0}.\\n\\nZonder geluid komt de melding gewoon aan, maar stil. Een verlies dat een rol oproept, maakt altijd geluid."
   }
  }
 }

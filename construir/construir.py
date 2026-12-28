@@ -31,6 +31,7 @@ AUTOMATICO = [('a_conquistas', 'a1'), ('=Sob ataque', 'a2'), ('=Resumo diário',
 COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-', '19 s-ss', '23 s--s']),
               ('cg2', ['21 s---', '22 s---', '10 s---', '11 s---', '12 s---', '13 s---', '14 s-ww', '15 s---']),
               ('cg3', ['16 css-', '17 -s--', '18 --ss', '20 --ss'])]
+TRIBOS = ['LOBOS', 'CORVO', 'FALCÃO', 'MURO', 'FERRO', 'URSO']  # as mesmas de mapa.js, com as cores de lá
 # minutos por campo num mundo de velocidade 1
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
@@ -287,12 +288,18 @@ def pagina(l):
         'vias': ''.join(map(via, VIAS)), 'vias_que': ''.join(f'<label><input type="radio" name="via" value="{k}"{" checked" if k == "da" else ""}>{t(k)}</label>' for k in VIAS),
         'combate': ''.join(f'<div><p>{t(a)}</p><h3>{quem}</h3><b>{s}</b><p>{t("g_" + s.lower())}</p></div>' for a, quem, s in (('g_a', 'Soeiro', 'ODA'), ('g_d', 'Viriato', 'ODD'), ('g_s', 'Brites', 'ODS'))),
         'siglas': ''.join(f'<div><dt>{t(f"gl{n}")}</dt><dd>{t(f"gl{n}t")}</dd></div>' for n in range(1, 7)),
-        'faq': ''.join(f'<details name="faq"><summary>{t(f"q{n}")}</summary><p>{t(f"r{n}")}</p></details>' for n in (6, 1, 8, 7, 2, 3, 9, 10, 5, 4, 11)),
+        'faq': ''.join(f'<details name="faq"><summary>{t(f"q{n}")}</summary><p>{t(f"r{n}")}</p></details>' for n in (6, 1, 8, 7, 2, 3, 12, 9, 10, 5, 4, 11)),
+        'legenda': ''.join(f'<li><button type="button" data-foco="{k}" aria-pressed="false"><i class="cor-{k}"></i><b>{t("cr_" + k)}</b><span>{t(f"cr_{k}_t")}</span></button></li>'
+                           for k in ('ganhou', 'perdeu', 'alvo', 'outros', 'barbaras')),
+        'barras_cor': ''.join(f'<li style="--c:{c}">{x}</li>' for c, x in zip(('#4fae7b', '#d4524e', '#8a8b94', '#dcc59c'), t('cr_b').split('|'))),
+        'cores_mapa': ''.join(f'<li style="--c:{c}">{n}</li>' for c, n in zip(('#ba9445', '#4588d8', '#d1604c', '#2fae90', '#a57be6'), TRIBOS)),
+        'cores_site': ''.join(f'<li style="--c:light-dark({d},{c})">{n}</li>' for n, d, c in zip(
+            TRIBOS, ('#8a6a2c', '#3f6796', '#a2463f', '#635aa0', '#3b7a70', '#8d5e3a'), ('#ecd3a2', '#a9c2e2', '#dc8f88', '#b7b2d9', '#a3cbc3', '#cba88b'))),
         'passos': ''.join(f'<li><h3>{t(f"e{n}")}</h3><p>{t(f"e{n}t")}</p></li>' for n in range(5)),
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 8, 9, 2, 3, 4, 5, 6, 7)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 8, 9, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',
@@ -312,7 +319,7 @@ def pagina(l):
                    ('mensagem', '/mensagem criar', [('quando', '9:00'), ('texto', re.sub(r'\[(\w+)\]', lambda m: '{' + opcao(m[1]) + '}', textos['tr_msg'][l])),
                                                    ('repetir', do_bot('Todos os dias'))]))},
                'mundos': [[d, re.search(r'"' + re.escape(d) + r'": "(\w+)"', PREFIXOS)[1], n] for d, n in MERCADOS],
-               'bot': {k: do_bot(k) for k in bot['textos'] if k == '/configurar' or k[0] != '/' and k not in bot['descricoes'].values()}},
+               'bot': {k: do_bot(k) for k in bot['textos'] if k in ('/configurar', '/vigiar') or k[0] != '/' and k not in bot['descricoes'].values()}},
             ensure_ascii=False).replace('<', '\\u003c'),
     }
     def trocar(m):
@@ -328,7 +335,7 @@ def pagina(l):
 for l in LINGUAS:
     pagina(l)
 usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"""['"](\w+)['"]""", pathlib.Path(__file__).read_text('utf8')))
-sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d|t\dp|n\d|n\d_h|[qr]\d+|gl\dt?|d\w_\w|d_l\d|g_od\w|m_metricas|m_guerra)', k)]
+sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d+|t\d+p|n\d|n\d_h|[qr]\d+|gl\dt?|d\w_\w|d_l\d|g_od\w|cr_\w+|m_metricas|m_guerra)', k)]
 if sobram:
     print('textos sem uso:', ', '.join(sobram))
 print(len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')

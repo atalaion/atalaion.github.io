@@ -107,11 +107,25 @@
         </div>
       </div>
       <div class="armas">
-        <h3>{{v1_h}}</h3><p>{{v1}}</p>
+        <h3>{{v1_h}}</h3><p>{{v1}} <a href="#cores">{{cr_ver}}</a></p>
         <h3>{{v2_h}}</h3><p>{{v2}}</p>
         <h3>{{v3_h}}</h3><p>{{v3}}</p>
         <h3>{{v4_h}}</h3><p>{{v4}}</p>
       </div>
+    </div>
+  </section>
+
+  <section id="cores" class="faixa" data-camara="45,-10,150,.6,.15,.33">
+    <h2>{{cr_h}}</h2>
+    <p>{{cr_1}}</p>
+    <div class="leitura vidro">
+      <div><canvas class="zona" data-zona="571,487,6,3" width="800" height="380" role="img" aria-label="{{cr_ver}}"></canvas><p class="nota">{{cr_so}}</p><p class="nota">{{cr_tirar}}</p></div>
+      <ul class="legenda">{{legenda}}</ul>
+    </div>
+    <div class="mais-cores vidro">
+      <div><h3>{{cr_b_h}}</h3><ul class="barras-cor">{{barras_cor}}</ul></div>
+      <div><h3>{{cr_m_h}}</h3><ul class="tribos-cor">{{cores_mapa}}</ul><p>{{cr_m}}</p></div>
+      <div><h3>{{cr_s_h}}</h3><ul class="tribos-cor">{{cores_site}}</ul><p>{{cr_s}}</p></div>
     </div>
   </section>
 

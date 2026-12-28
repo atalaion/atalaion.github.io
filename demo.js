@@ -12,6 +12,8 @@
   const TEXTO_TRIBOS = 'Que tribos te interessam? Se escolheres, separo o que ganham do que perdem. Sem nenhuma, aviso de todas as conquistas.';
   const BOAS_VINDAS = Object.keys(B).find((k) => k.startsWith('Já estou no servidor'));
   const CONFIGURAR = B['/configurar'];
+  const MARCA = Object.keys(B).find((k) => k.startsWith('Marca o que queres ver'));
+  const PARTES = ['Mapa da zona', 'Pontos da aldeia', 'Pontos de jogadores e tribos', 'Conquistas seguidas em 24 h', 'Cartão grande para uma só conquista', 'Som da notificação'];
   const lingua = document.documentElement.lang.slice(0, 2);
   let s;
 
@@ -70,22 +72,43 @@
     },
     resumo: () => cartao(B['Resumo diário'], p(B['Uma vez por dia escrevo no canal quem mais subiu e o saldo das tribos. A que horas?']), [
       [menu(B['Resumo diário'], [['', B['Não enviar']], ...Array.from({ length: 24 }, (_, h) => [String(h), `${String(h).padStart(2, '0')}:00`])], s.hora, (v) => { s.hora = v; })], fim()]),
+    aspeto: () => {
+      const g = el('fieldset');
+      g.setAttribute('aria-label', B['Aspeto dos avisos']);
+      PARTES.forEach((t) => g.append(el('label', {}, el('input', { type: 'checkbox', checked: !s.sem.includes(t),
+        onchange: (e) => { s.sem = PARTES.filter((x) => x === t ? !e.target.checked : s.sem.includes(x)); mostrar(true, true); } }), B[t])));
+      return cartao(B['Aspeto dos avisos'], p(f(MARCA, B['/vigiar'].slice(1))), [[g], fim()]);
+    },
     painel: () => {
       const d = el('dl');
       [['Mundo', s.mundo], ['Canal dos avisos', `#${s.canal} ✅`], ['Tribos', tribos()], ['Resumo diário', horas()],
-        ['Que conquistas avisar', [B['entre jogadores'], B['bárbaras'], B['internas']].join(', ')], ['Quem chamar nas perdas', B['ninguém']]]
+        ['Que conquistas avisar', [B['entre jogadores'], B['bárbaras'], B['internas']].join(', ')],
+        ['Aspeto dos avisos', s.sem.length ? f('tudo menos: {0}', s.sem.map((x) => B[x]).join(', ')) : B['tudo']], ['Quem chamar nas perdas', B['ninguém']]]
         .forEach(([k, v]) => d.append(el('div', {}, el('dt', { textContent: B[k] + ': ' }), el('dd', { textContent: v }))));
       return cartao(B['Configuração deste servidor'], [...(s.aviso ? p(s.aviso) : []), d], [
-        [menu(B['O que queres mudar?'], [['mundo', B['Mundo']], ['canal', B['Canal dos avisos']], ['tribos', B['Tribos']], ['resumo', B['Resumo diário']]], null, (v) => ir(v))],
+        [menu(B['O que queres mudar?'], [['mundo', B['Mundo']], ['canal', B['Canal dos avisos']], ['tribos', B['Tribos']], ['resumo', B['Resumo diário']], ['aspeto', B['Aspeto dos avisos']]], null, (v) => ir(v))],
         [botao(B['Enviar mensagem de teste'], () => { s.testes = 2; ir('painel', f('Escrevi uma mensagem de teste em {0}.', '#' + s.canal)); })]]);
     },
+  };
+  /** Um aviso com as partes marcadas: é o que o botão "Ver exemplo" mostra. */
+  const exemplo = () => {
+    const com = (n) => !s.sem.includes(PARTES[n]), mil = (n) => n.toLocaleString(document.documentElement.lang), forte = (t) => el('strong', { textContent: t });
+    const nome = (quem, pontos) => `${quem}${com(2) ? ` (${mil(pontos)} p.)` : ''}`, serie = com(3) ? B['{0}.ª em 24 h'].replace('{0}', 3) : '';
+    const dono = (titulo, quem, pontos, tribo, extra) => el('p', {}, el('b', { textContent: B[titulo] }), el('br'), forte(nome(quem, pontos)), el('br'), tribo, ...(extra ? [el('br'), el('b', { textContent: extra })] : []));
+    const corpo = com(4)
+      ? [el('p', { className: 'terra' }, forte('Forte'), ' 571|487'), ...(com(1) ? p(B['{0} pontos'].replace('{0}', mil(9512))) : []),
+        el('div', { className: 'colunas' }, dono('Novo dono', 'Martim', 214300, 'MURO', serie), dono('Antigo dono', 'Viriato', 412300, 'LOBOS'))]
+      : [el('p', {}, forte('Forte'), ` 571|487${com(1) ? ` · ${mil(9512)} p.` : ''}`, el('br'), `${nome('Viriato', 412300)} [LOBOS] → ${nome('Martim', 214300)} [MURO]${serie ? ` · ${serie}` : ''}`)];
+    if (com(0)) { const z = el('canvas', { className: 'zona' }); z.dataset.zona = '571,487,6,3'; desenharZona(z); corpo.push(z); }
+    return cartao(`${B['Perdas']} · ${s.mundo}`, corpo, [], '#d4524e');
   };
   /** O que toda a gente vê no canal escolhido. */
   const teste = () => cartao(B['Alertas ligados'], [...p(f('Este canal vai receber as conquistas do {0}: {1}.', s.mundo, tribos())),
     ...p(f('Resumo diário: {0}', horas()))], [], '#4fae7b');
 
-  const ORDEM = { bemvindo: 0, mundo: 1, canal: 2, tribos: 3, painel: 4, resumo: 4 };
-  function mostrar(focar) {
+  const ORDEM = { bemvindo: 0, mundo: 1, canal: 2, tribos: 3, painel: 4, resumo: 4, aspeto: 4 };
+  function mostrar(focar, quieta = false) {
+    caixa.classList.toggle('quieta', quieta); // só mudou um pormenor: as mensagens não voltam a entrar
     const n = s.painel ? 4 : ORDEM[s.ecra];
     passos.forEach((li, i) => {
       li.classList.toggle('feito', i < n);
@@ -97,7 +120,7 @@
     // Quem usa o teclado fica no mesmo sítio, mesmo com o ecrã todo novo.
     const lugares = () => [...caixa.querySelectorAll('select, button, input')];
     const antes = lugares().indexOf(document.activeElement), tipo = document.activeElement?.tagName;
-    caixa.replaceChildren(...(s.painel && s.ecra === 'painel' ? [teste()] : []), ecras[s.ecra]());
+    caixa.replaceChildren(...(s.painel && s.ecra === 'painel' ? [teste()] : []), ecras[s.ecra](), ...(s.ecra === 'aspeto' ? [exemplo()] : []));
     if (focar) {
       const l = lugares(), mesmo = l[antes];
       (mesmo && mesmo.tagName === tipo && !mesmo.disabled ? mesmo : l.find((x) => !x.disabled))?.focus({ preventScroll: true });
@@ -105,7 +128,7 @@
   }
   const comecar = () => {
     const pais = { pt: 'tribalwars.com.pt', en: 'tribalwars.net', es: 'guerrastribales.es', fr: 'guerretribale.fr', de: 'die-staemme.de', it: 'tribals.it', pl: 'plemiona.pl', nl: 'tribalwars.nl' }[lingua];
-    s = { ecra: 'bemvindo', pais, mundo: null, canal: null, tribos: [], hora: '8', painel: false, aviso: '' };
+    s = { ecra: 'bemvindo', pais, mundo: null, canal: null, tribos: [], sem: [], hora: '8', painel: false, aviso: '' };
   };
   document.querySelector('.recomecar').addEventListener('click', () => { comecar(); mostrar(true); });
   comecar(); mostrar(false);
@@ -212,7 +235,9 @@ function cabeca(titulo) {
   return [p, h];
 }
 
+const CORES_ZONA = { ganhou: '#ba9445', perdeu: '#d1604c', barbaras: '#303038', outros: '#5b5c66' };
 function desenharZona(tela) {
+  const foco = tela.dataset.foco; // uma cor só, com o resto apagado
   if (!casas.length) return;
   const [x, y, nova, antiga] = tela.dataset.zona.split(',').map(Number), L = tela.width = 800, A = tela.height = 380, u = A / 22, c = tela.getContext('2d');
   const px = (v) => L / 2 + (v - x - .5) * u, py = (v) => A / 2 + (v - y - .5) * u;
@@ -223,13 +248,40 @@ function desenharZona(tela) {
   for (let j = y - 12; j < y + 13; j++) for (let i = x - 25; i < x + 26; i++) {
     const a = i - MINIMO, b = j - MINIMO, t = a < 0 || b < 0 || a >= CAMPOS || b >= CAMPOS ? 0 : mapa[b * CAMPOS + a] & 15, eu = i === x && j === y;
     if (!eu && (t < 1 || t > 8)) continue;
-    c.fillStyle = eu || t === nova ? '#ba9445' : t === antiga ? '#d1604c' : t === 1 ? '#303038' : '#5b5c66';
+    const k = eu || t === nova ? 'ganhou' : t === antiga ? 'perdeu' : t === 1 ? 'barbaras' : 'outros';
+    c.fillStyle = CORES_ZONA[k]; c.globalAlpha = !foco || foco === k || eu && foco === 'alvo' ? 1 : .13;
     c.beginPath(); c.roundRect(px(i) + u * .11, py(j) + u * .11, u * .78, u * .78, 4); c.fill();
   }
+  c.globalAlpha = foco && foco !== 'alvo' ? .2 : 1;
   for (const [cor, grosso] of [['#f3e2bd40', 6], ['#f3e2bd', 2]]) { c.strokeStyle = cor; c.lineWidth = grosso; c.beginPath(); c.arc(px(x + .5), py(y + .5), u * .95, 0, 7); c.stroke(); }
+  c.globalAlpha = 1; c.font = '500 17px Archivo, sans-serif'; c.textBaseline = 'middle';
+  let q = 14;
+  for (const [t, k] of [[nova, 'ganhou'], [antiga, 'perdeu'], [0, 'alvo']]) { // os nomes, como na imagem do bot
+    const nome = k === 'alvo' ? T.bot['Aldeia conquistada'] : TRIBOS[t];
+    if (!nome || k === 'perdeu' && t === nova) continue;
+    const w = c.measureText(nome).width + 42;
+    c.fillStyle = '#131316e6'; c.strokeStyle = '#2c2c33'; c.lineWidth = 1; c.beginPath(); c.roundRect(q, A - 46, w, 32, 16); c.fill(); c.stroke();
+    c.beginPath();
+    if (k === 'alvo') { c.strokeStyle = '#f3e2bd'; c.lineWidth = 2; c.arc(q + 18, A - 30, 6, 0, 7); c.stroke(); } else { c.fillStyle = CORES_ZONA[k]; c.roundRect(q + 13, A - 35, 10, 10, 3); c.fill(); }
+    c.fillStyle = '#f5f5f7'; c.fillText(nome, q + 30, A - 29);
+    q += w + 8;
+  }
 }
 const desenharZonas = () => document.querySelectorAll('canvas[data-zona]').forEach(desenharZona);
 addEventListener('mundo', desenharZonas); desenharZonas();
+
+/* ---- A legenda do mapa: passar por uma cor mostra-a sozinha; tocar deixa-a presa ---- */
+{
+  const tela = document.querySelector('.leitura .zona'), botoes = [...document.querySelectorAll('.legenda button')];
+  let preso = '';
+  const ver = (k) => { if ((tela.dataset.foco || '') !== k) { tela.dataset.foco = k; desenharZona(tela); } };
+  botoes.forEach((b) => {
+    const k = b.dataset.foco;
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ver(k); });
+    b.addEventListener('pointerleave', () => ver(preso));
+    b.addEventListener('click', () => { preso = preso === k ? '' : k; botoes.forEach((x) => x.setAttribute('aria-pressed', x.dataset.foco === preso)); ver(preso); });
+  });
+}
 
 /* ---- Conquistas em direto: as que acontecem no mapa aqui atrás, no formato dos alertas do bot ---- */
 {
