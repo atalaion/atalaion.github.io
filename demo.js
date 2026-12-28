@@ -30,7 +30,7 @@
     return m;
   };
   const cartao = (titulo, conteudo, linhas = [], cor) => {
-    const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
+    const e = el('div', { className: 'embed' }, ...cabeca(titulo), ...conteudo);
     if (cor) e.style.setProperty('--c', cor);
     const cara = el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' });
     return el('div', { className: 'msg' }, cara, el('div', {},
@@ -82,7 +82,7 @@
   };
   /** O que toda a gente vê no canal escolhido. */
   const teste = () => cartao(B['Alertas ligados'], [...p(f('Este canal vai receber as conquistas do {0}: {1}.', s.mundo, tribos())),
-    ...p(f('Resumo diário: {0}', horas()))], [], '#0aac23');
+    ...p(f('Resumo diário: {0}', horas()))], [], '#4fae7b');
 
   const ORDEM = { bemvindo: 0, mundo: 1, canal: 2, tribos: 3, painel: 4, resumo: 4 };
   function mostrar(focar) {
@@ -203,21 +203,63 @@
   mostrar();
 }
 
+/* ---- Os cartões do bot: a linha do logótipo com o mundo, o título e o mapa da zona dos avisos ---- */
+function cabeca(titulo) {
+  const [, nome, mundo] = titulo.match(/^(.+) · ([a-z]{2,3}\d+)$/s) || [, titulo];
+  const p = document.createElement('p'), h = document.createElement('h4');
+  p.className = 'autor'; h.textContent = nome;
+  p.append(Object.assign(document.createElement('img'), { src: `${RAIZ}img/atalaion.png`, width: 24, height: 24, alt: '' }), mundo ? `Atalaion · ${mundo}` : 'Atalaion');
+  return [p, h];
+}
+
+function desenharZona(tela) {
+  if (!casas.length) return;
+  const [x, y, nova, antiga] = tela.dataset.zona.split(',').map(Number), L = tela.width = 800, A = tela.height = 380, u = A / 22, c = tela.getContext('2d');
+  const px = (v) => L / 2 + (v - x - .5) * u, py = (v) => A / 2 + (v - y - .5) * u;
+  c.fillStyle = '#131316'; c.fillRect(0, 0, L, A);
+  c.fillStyle = '#1e1e23';
+  for (let v = Math.ceil((x - 24) / 5) * 5; v < x + 25; v += 5) c.fillRect(px(v) - .5, 0, 1, A);
+  for (let v = Math.ceil((y - 12) / 5) * 5; v < y + 13; v += 5) c.fillRect(0, py(v) - .5, L, 1);
+  for (let j = y - 12; j < y + 13; j++) for (let i = x - 25; i < x + 26; i++) {
+    const a = i - MINIMO, b = j - MINIMO, t = a < 0 || b < 0 || a >= CAMPOS || b >= CAMPOS ? 0 : mapa[b * CAMPOS + a] & 15, eu = i === x && j === y;
+    if (!eu && (t < 1 || t > 8)) continue;
+    c.fillStyle = eu || t === nova ? '#ba9445' : t === antiga ? '#d1604c' : t === 1 ? '#303038' : '#5b5c66';
+    c.beginPath(); c.roundRect(px(i) + u * .11, py(j) + u * .11, u * .78, u * .78, 4); c.fill();
+  }
+  for (const [cor, grosso] of [['#f3e2bd40', 6], ['#f3e2bd', 2]]) { c.strokeStyle = cor; c.lineWidth = grosso; c.beginPath(); c.arc(px(x + .5), py(y + .5), u * .95, 0, 7); c.stroke(); }
+}
+const desenharZonas = () => document.querySelectorAll('canvas[data-zona]').forEach(desenharZona);
+addEventListener('mundo', desenharZonas); desenharZonas();
+
 /* ---- Conquistas em direto: as que acontecem no mapa aqui atrás, no formato dos alertas do bot ---- */
 {
   const B = T.bot, caixa = document.getElementById('direto'), lingua = document.documentElement.lang;
   const canal = caixa.querySelector('.mensagens'), tribo = caixa.querySelector('select'), regras = caixa.querySelector('fieldset');
   const pausa = caixa.querySelector('.recomecar');
   const GENTE = { 3: ['Viriato', 'Dona Urraca', 'Brites'], 4: ['Conde Negro', 'Fuas', 'Geraldo'], 5: ['Mécia', 'Teresa', 'Gualdim'], 6: ['Sancho', 'Mafalda', 'Egas'], 7: ['Martim', 'Aldonça', 'Soeiro'], 8: ['Ordonho', 'Elvira', 'Lopo'] };
-  const TIPOS = { ganhos: ['🟢 Ganhos', '#0aac23'], perdas: ['🔴 Perdas', '#eb6263'], bárbaras: ['⚪ Bárbaras e internas', '#9c9c9c'], internas: ['⚪ Bárbaras e internas', '#9c9c9c'] };
-  const LIMITE = 5, RITMO = 2600;
+  const TIPOS = { ganhos: ['Ganhos', '#4fae7b'], perdas: ['Perdas', '#d4524e'], bárbaras: ['Bárbaras e internas', '#8a8b94'], internas: ['Bárbaras e internas', '#8a8b94'] };
+  const LIMITE = 3, RITMO = 4200;
   const ha = new Intl.RelativeTimeFormat(lingua, { numeric: 'auto' }), numero = new Intl.NumberFormat(lingua, { useGrouping: 'always' });
   const um = (l) => l[Math.floor(Math.random() * l.length)];
   const ligados = new Set(Object.keys(TIPOS)), series = new Map();
   let feitas = [], doMapa = null, parado = semMovimento.matches, aVista = false;
 
   const forte = (t) => Object.assign(document.createElement('strong'), { textContent: t });
-  const pessoa = (q) => q ? [forte(q.nome), ` ${B['de']} `, forte(TRIBOS[q.tribo])] : [B['bárbaros']];
+
+  /** Uma aldeia do mapa onde a conquista faz sentido: na fronteira da tribo, para se verem os dois lados. */
+  function fronteira(minha, tipo) {
+    let melhor = null;
+    for (let n = 0; n < 500 && casas.length && (melhor?.nota ?? 0) < 9; n++) {
+      const i = casas[Math.floor(Math.random() * casas.length)], dono = mapa[i] & 15, x = i % CAMPOS, y = Math.floor(i / CAMPOS);
+      if (tipo === 'bárbaras' ? dono !== 1 : tipo === 'ganhos' ? dono < 3 || dono === minha : dono !== minha) continue;
+      const conta = new Uint16Array(16);
+      for (let b = Math.max(0, y - 10); b <= Math.min(CAMPOS - 1, y + 10); b++) for (let a = Math.max(0, x - 22); a <= Math.min(CAMPOS - 1, x + 22); a++) conta[mapa[b * CAMPOS + a] & 15]++;
+      const outra = tipo === 'ganhos' ? dono : Object.keys(GENTE).map(Number).filter((k) => k !== minha).sort((a, b) => conta[b] - conta[a])[0];
+      const nota = tipo === 'ganhos' || tipo === 'perdas' ? Math.min(conta[minha], conta[outra]) : conta[minha];
+      if (!melhor || nota > melhor.nota) melhor = { nota, outra, sitio: [x + MINIMO, y + MINIMO] };
+    }
+    return melhor;
+  }
 
   /** Uma conquista de um tipo que está ligado; de preferência a última que se viu no mapa. */
   function inventar(em) {
@@ -227,24 +269,27 @@
     doMapa = null;
     if (!ligados.has(tipo)) {
       tipo = um([...ligados].flatMap((t) => t === 'ganhos' || t === 'perdas' ? [t, t] : [t]));
-      outra = um(outras); sitio = [350 + Math.floor(Math.random() * 300), 350 + Math.floor(Math.random() * 300)];
+      ({ outra, sitio } = fronteira(minha, tipo) || { outra: um(outras), sitio: [350 + Math.floor(Math.random() * 300), 350 + Math.floor(Math.random() * 300)] });
     }
     const nome = um(GENTE[minha]), meu = { nome, tribo: minha };
     const novo = tipo === 'perdas' ? { nome: um(GENTE[outra]), tribo: outra } : meu;
     const antigo = { ganhos: { nome: um(GENTE[outra]), tribo: outra }, perdas: meu, bárbaras: null, internas: { nome: um(GENTE[minha].filter((n) => n !== nome)), tribo: minha } }[tipo];
     const serie = (series.get(novo.nome) || 0) % 6 + 1;
     series.set(novo.nome, serie);
-    return { em, tipo, novo, antigo, serie, aldeia: `${sitio.join('|')} (${numero.format(tipo === 'bárbaras' ? 400 + Math.floor(Math.random() * 2600) : 3000 + Math.floor(Math.random() * 8500))} p.)` };
+    return { em, tipo, novo, antigo, serie, sitio, pontos: tipo === 'bárbaras' ? 400 + Math.floor(Math.random() * 2600) : 3000 + Math.floor(Math.random() * 8500) };
   }
 
   function cartao(c) {
-    const m = document.createElement('div'), e = document.createElement('div'), t = document.createElement('h4'), p = document.createElement('p'), h = document.createElement('time');
-    m.className = 'msg'; e.className = 'embed'; e.style.setProperty('--c', TIPOS[c.tipo][1]);
-    t.textContent = B[TIPOS[c.tipo][0]];
-    const partes = [pessoa(c.novo), [forte(c.aldeia)], pessoa(c.antigo)];
-    p.append(...(c.tipo === 'internas' ? [forte('[INT] ')] : []), ...B['{0} conquistou {1} a {2}'].split(/(\{\d\})/).flatMap((x) => /^\{\d\}$/.test(x) ? partes[x[1]] : [x]));
-    if (c.serie >= 3) p.append(' · ', B['🔥 {0}.ª em 24 h'].replace('{0}', c.serie));
-    e.append(t, p, h); m.append(e);
+    const no = (nome, classe, ...dentro) => { const n = document.createElement(nome); n.className = classe; n.append(...dentro); return n; };
+    const m = no('div', 'msg'), e = no('div', 'embed'), h = document.createElement('time'), zona = no('canvas', 'zona');
+    e.style.setProperty('--c', TIPOS[c.tipo][1]);
+    const dono = (titulo, q, extra = []) => no('p', '', no('b', '', B[titulo]), no('br', ''), ...(q ? [forte(q.nome), no('br', ''), TRIBOS[q.tribo]] : [B['bárbaros']]), ...extra);
+    const serie = c.serie >= 3 ? [no('br', ''), no('b', '', B['{0}.ª em 24 h'].replace('{0}', c.serie))] : [];
+    e.append(...cabeca(`${B[TIPOS[c.tipo][0]]} · ${T.mundo}`), no('p', 'terra', c.tipo === 'internas' ? '[INT] ' : '', forte('Forte'), ` ${c.sitio.join('|')}`),
+      no('p', '', `${B['{0} pontos'].replace('{0}', numero.format(c.pontos))} · `, h), no('div', 'colunas', dono('Novo dono', c.novo, serie), dono('Antigo dono', c.antigo)), zona);
+    zona.dataset.zona = [...c.sitio, c.novo.tribo, c.antigo?.tribo || 0];
+    desenharZona(zona);
+    m.append(e);
     c.hora = h;
     return m;
   }
@@ -276,6 +321,7 @@
   setInterval(() => { if (aVista && !parado && !document.hidden && ligados.size) juntar(); }, RITMO);
   caixa.querySelector('.canal b').textContent = T.canais.split(',')[1];
   caixa.hidden = false;
+  addEventListener('mundo', recomecar);
   rotulo(); recomecar();
 }
 
@@ -370,7 +416,7 @@
   }
 
   const resposta = (titulo, cor, ...conteudo) => {
-    const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
+    const e = el('div', { className: 'embed' }, ...cabeca(titulo), ...conteudo);
     e.style.setProperty('--c', cor);
     return el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' }),
       el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })), e));
@@ -383,7 +429,7 @@
   function porAldeia(lista, inventados) {
     const grupos = Map.groupBy ? Map.groupBy(lista, (a) => sitio(a.para)) : lista.reduce((m, a) => m.set(sitio(a.para), [...(m.get(sitio(a.para)) || []), a]), new Map());
     let n = 0;
-    return [...grupos].map(([para, ataques]) => el('div', { className: 'alvo' }, el('p', { textContent: `🎯 ${para}` }), el('ul', {}, ...ataques.slice(0, 40).map((a) => {
+    return [...grupos].map(([para, ataques]) => el('div', { className: 'alvo' }, el('p', { textContent: para }), el('ul', {}, ...ataques.slice(0, 40).map((a) => {
       const segundos = campos(a.de, a.para) * 60, falta = (a.chegada - a.visto) / 1000;
       const unidade = inventados && VELOCIDADES.find(([m]) => segundos * m >= falta - 2);
       a.linha = el('li', {}, a.conta = el('b', { className: 'conta-regressiva' }), el('span', {}, el('strong', { textContent: a.quem || sitio(a.de) }), a.quem ? ` ${sitio(a.de)}` : '',
@@ -397,7 +443,7 @@
   function mostrarAtaques({ lista, apoios }, inventados) {
     const caixas = porAldeia(lista, inventados);
     abertos = lista.slice();
-    const titulo = resposta('', '#eb6263', ...caixas);
+    const titulo = resposta('', '#d4524e', ...caixas);
     quadro.replaceChildren(titulo);
     apontados = lista.filter((a) => inventados && campos(a.de, a.para) > 0).map((a) => ({ nome: sitio(a.para), a: a.de.map((v) => v - MINIMO + .5 - MEIO), b: a.para.map((v) => v - MINIMO + .5 - MEIO),
       tribo: EXEMPLO.find((x) => sitio(x[2]) === sitio(a.de))?.[4], chegada: a.chegada, viagem: campos(a.de, a.para) * 35 * 60_000 }));
@@ -416,8 +462,8 @@
     });
     apontados = apontados.filter((q) => q.chegada > agora - 1500);
     const h = quadro.querySelector('h4');
-    if (h) h.textContent = `${B['⚔️ Ataques a chegar']} (${abertos.length})`;
-    if (!abertos.length) { clearInterval(relogios); quadro.replaceChildren(resposta(B['⚔️ Ataques a chegar'], '#0aac23', el('p', { textContent: B['✅ Já não há ataques a chegar.'] }))); }
+    if (h) h.textContent = `${B['Ataques a chegar']} (${abertos.length})`;
+    if (!abertos.length) { clearInterval(relogios); quadro.replaceChildren(resposta(B['Ataques a chegar'], '#4fae7b', el('p', { textContent: B['✅ Já não há ataques a chegar.'] }))); }
     if (semMovimento.matches) redesenhar();
   }
 
@@ -434,7 +480,7 @@
   function mostrarTropas(t) {
     const of = povo(t.total, OFENSIVAS), def = povo(t.total, DEFENSIVAS), barras = barrasDe(t);
     const linhas = Object.keys(t.total).filter((u) => t.total[u]).map((u) => el('tr', {}, el('th', { scope: 'row', textContent: B[NOMES[u]] }), el('td', { textContent: numero.format(t.total[u]) }), ...(t.casa ? [el('td', { textContent: numero.format(t.casa[u]) })] : [])));
-    quadro.replaceChildren(resposta(B['As tuas tropas'], '#338ced', el('p', { textContent: `${B['Aldeias: {0}'].replace('{0}', t.aldeias)}, ${B['Nobres: {0}'].replace('{0}', t.total.snob)}` }), ...barras,
+    quadro.replaceChildren(resposta(B['As tuas tropas'], '#dcc59c', el('p', { textContent: `${B['Aldeias: {0}'].replace('{0}', t.aldeias)}, ${B['Nobres: {0}'].replace('{0}', t.total.snob)}` }), ...barras,
       el('table', {}, el('thead', {}, el('tr', {}, el('td'), el('th', { scope: 'col', textContent: B['Total'] }), ...(t.casa ? [el('th', { scope: 'col', textContent: B['Em casa'] })] : []))), el('tbody', {}, ...linhas)),
       el('p', { className: 'rodape-embed', textContent: B['Só tu vês isto e nada ficou guardado'] })));
     dito.textContent = `${B['Ofensiva']}: ${numero.format(of)}. ${B['Defesa']}: ${numero.format(def)}.`;
@@ -448,7 +494,7 @@
     const r = tropas ? lerTropas(pagina.value) : lerAtaques(pagina.value);
     if (tropas ? r : r.lista.length) { (tropas ? mostrarTropas : mostrarAtaques)(r, inventados); return; }
     const texto = B[ERRO.find((k) => k.startsWith(tropas ? 'Não percebi' : 'Não encontrei'))].replace('{0}', T.mundos.find((m) => m[0].endsWith(lingua.startsWith('pt') ? 'com.pt' : ''))[1] + '1').replace('{1}', T.ficheiro);
-    quadro.replaceChildren(resposta('Atalaion', '#9c9c9c', el('p', { textContent: texto })));
+    quadro.replaceChildren(resposta('Atalaion', '#8a8b94', el('p', { textContent: texto })));
     dito.textContent = texto; redesenhar();
   }
   function renovar() { pagina.classList.toggle('numeros', escolhas[1].checked); pagina.value = exemplo(); original = pagina.value; }
@@ -523,7 +569,7 @@
       for (const [u, n] of [['spear', 31_200], ['sword', 24_800], ['axe', 48_900], ['light', 19_300], ['heavy', 6400], ['ram', 2700], ['snob', 11]]) { t.total[u] += n; if (u !== 'axe' && u !== 'light') t.casa[u] += Math.round(n * .7); }
       escrito.innerHTML = T.escritos.soma;
       const quem = B['Partilharam {0}, a mais antiga {1}: {2}'].replace('{0}', 4).replace('{1}', hoje.format(-2, 'day')).replace('{2}', `@Soeiro @Mécia @Martim @${T.tr_tu}`);
-      mensagens.replaceChildren(resposta(`${B['Tropas da tribo']} · ${T.mundo}`, '#338ced', el('p', {}, ...quem.split(/(@[\p{L}]+)/u).map((x) => (x[0] === '@' ? el('span', { className: 'mencao', textContent: x }) : x))),
+      mensagens.replaceChildren(resposta(`${B['Tropas da tribo']} · ${T.mundo}`, '#dcc59c', el('p', {}, ...quem.split(/(@[\p{L}]+)/u).map((x) => (x[0] === '@' ? el('span', { className: 'mencao', textContent: x }) : x))),
         el('p', { textContent: `${B['Aldeias: {0}'].replace('{0}', 27 + t.aldeias)} · ${B['Nobres: {0}'].replace('{0}', t.total.snob)}` }), ...barrasDe(t),
         el('p', { className: 'rodape-embed', textContent: B['Cada partilha dura {0} dias'].replace('{0}', 14) })));
       mostrar(B['Somadas às da tribo durante {0} dias'].replace('{0}', 14), S.tropas, entregar);
@@ -531,7 +577,7 @@
     }
     const { lista } = lerAtaques(exemplo(false));
     escrito.replaceChildren(); vivos = lista;
-    mensagens.replaceChildren(resposta(`${B['⚔️ Ataques a chegar']} (${lista.length}) · ${T.mundo}`, '#eb6263', ...porAldeia(lista, true)));
+    mensagens.replaceChildren(resposta(`${B['Ataques a chegar']} (${lista.length}) · ${T.mundo}`, '#d4524e', ...porAldeia(lista, true)));
     const contarVivos = () => vivos.forEach((a) => { const falta = Math.round((a.chegada - Date.now()) / 1000); a.conta.textContent = falta > 0 ? duracao(falta) : '✓'; a.linha.classList.toggle('quase', falta > 0 && falta < 900); });
     contarVivos(); tique = setInterval(contarVivos, 1000);
     mostrar(B['Ataques lidos: {0}. Novos neste canal: {1}.'].replace('{0}', lista.length).replace('{1}', vistos ? 0 : lista.length), S.outra, entregar);
@@ -543,7 +589,7 @@
     desenharJogo();
     escrito.innerHTML = T.escritos.script;
     const aviso = Object.keys(B).find((k) => k.startsWith('Os ataques vão para este canal'));
-    mensagens.replaceChildren(resposta(B['O teu código'], '#338ced', el('p', {}, el('code', { className: 'codigo', textContent: CODIGO })), el('p', { textContent: B[aviso] })));
+    mensagens.replaceChildren(resposta(B['O teu código'], '#dcc59c', el('p', {}, el('code', { className: 'codigo', textContent: CODIGO })), el('p', { textContent: B[aviso] })));
     if (ligado) mostrar('', tropasAgora() ? S.tropas : S.outra, entregar);
     else mostrar('', S.ligar, ligar(tropasAgora() ? () => { mostrar('', S.tropas, entregar); botao.focus({ preventScroll: true }); } : entregar));
   }
@@ -573,7 +619,7 @@
   const mensagem = (...conteudo) => el('div', { className: 'msg' }, el('img', { src: `${RAIZ}img/atalaion.png`, width: 40, height: 40, alt: '', className: 'cara' }),
     el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })), ...conteudo));
   const cartao = (cor, titulo, ...conteudo) => {
-    const e = el('div', { className: 'embed' }, el('h4', { textContent: titulo }), ...conteudo);
+    const e = el('div', { className: 'embed' }, ...cabeca(titulo), ...conteudo);
     e.style.setProperty('--c', cor);
     return e;
   };
@@ -594,7 +640,7 @@
       const colunas = el('div', { className: 'colunas' }, ...[['✅', 'Vou', 'vou'], ['❔', 'Talvez', 'talvez'], ['❌', 'Não posso', 'nao']].map(([s, t, k]) =>
         el('div', {}, el('b', { textContent: `${s} ${B[t]} (${listas[k].length})` }), p(listas[k].join(' ') || '—'))));
       const responder = (k) => () => { resposta = k; mostrar(); };
-      const lista = [mensagem(cartao('#e76624', `⚔️ ${B['Operação']}`, p(T.tr_op), el('p', {}, el('b', { textContent: quando.format(as(21)) })), colunas,
+      const lista = [mensagem(cartao('#db8f3f', B['Operação'], p(T.tr_op), el('p', {}, el('b', { textContent: quando.format(as(21)) })), colunas,
         el('p', { className: 'rodape', textContent: B['Quem vai é chamado 1 hora antes, 10 minutos antes e à hora'] })),
       botoes(['Vou', 'bom', 'vou', responder('vou')], ['Talvez', '', 'talvez', responder('talvez')], ['Não posso', '', 'nao', responder('nao')]))];
       if (resposta && resposta !== 'nao') {
@@ -611,8 +657,8 @@
     apoio() {
       const enviados = [['@Soeiro', 6000], ['@Mécia', 3500], ...(meu ? [[EU, meu]] : [])].sort((a, b) => b[1] - a[1]);
       const soma = enviados.reduce((s, x) => s + x[1], 0), cheios = Math.min(LARGURA, Math.floor(soma * LARGURA / PEDIDAS)), chega = soma >= PEDIDAS;
-      const barra = el('p', {}, el('code', { textContent: '█'.repeat(cheios) + '░'.repeat(LARGURA - cheios) }), ' ', el('b', { textContent: numero.format(soma) }), ` / ${numero.format(PEDIDAS)}${chega ? ' ✅' : ''}`);
-      return [mensagem(cartao(chega ? '#0aac23' : fechado ? '#9c9c9c' : '#eb6263', `🛡️ ${f('Apoio para {0}', '498|503')} · ${lingua.slice(0, 2)}1`, p(f('Pedido por {0}', '@Aldonça')), barra,
+      const barra = el('p', {}, el('span', { className: 'barra-texto', textContent: '▰'.repeat(cheios) + '▱'.repeat(LARGURA - cheios) }), ' ', el('b', { textContent: numero.format(soma) }), ` / ${numero.format(PEDIDAS)}${chega ? ' ✅' : ''}`);
+      return [mensagem(cartao(chega ? '#4fae7b' : fechado ? '#8a8b94' : '#d4524e', `${f('Apoio para {0}', '498|503')} · ${lingua.slice(0, 2)}1`, p(f('Pedido por {0}', '@Aldonça')), barra,
         el('p', { textContent: fechado ? B['Fechado'] : f('Até {0}', quando.format(as(new Date().getHours(), 3))) }), el('b', { textContent: B['Já enviaram'] }),
         ...enviados.map(([q, n]) => p(`${q} ${numero.format(n)}`)), el('p', { className: 'rodape', textContent: B['Unidades de defesa, ditas por quem as enviou'] })),
       ...(fechado ? [] : [botoes(['Enviei apoio', 'bom', 'enviei', () => { meu += 2500; mostrar(); }], ['Fechar', 'mau', 'fechar', () => { fechado = true; mostrar(); }])]))];

@@ -400,6 +400,7 @@ fetch(`${RAIZ}img/mundo.bin.gz`)
     mapa.forEach((v, i) => { const t = v & 15; if (t && t < 9) c.push(i); });
     casas = Uint32Array.from(c.sort((x, y) => (mapa[x] & 15) - (mapa[y] & 15)));
     porAldeias();
+    dispatchEvent(new Event('mundo'));
     camara.x = camara.z = 0;
     for (let n = 3; n > 0; n--) { const s = sortear(); if (s) avisar(s.tribo, s.j, mapa[s.j] & 15, Date.now() - n * 7 * 60_000); }
     celebrar(); redesenhar();

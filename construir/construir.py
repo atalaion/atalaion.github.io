@@ -23,10 +23,10 @@ COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'corre
 SECCOES = [('dados', 'm_como'), ('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('tribo', 'm_tribo'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'),
            ('guia', 'm_guia'), ('comparar', 'm_comparar')]
 # a noite de guerra: hora, vista do mapa, secção onde se experimenta e cor do clarão no mapa
-CENAS = [('20:12', '60,-55,120,.55,-.5,.6', 'aovivo', '#eb6263'), ('20:15', '10,20,105,.6,-.15,.6', 'chegadas', '#eb6263'), ('20:21', '-35,45,125,.5,.25,.6', 'tribo', '#7cc0ff'),
-         ('20:40', '-75,-10,150,.55,.6,.6', 'tribo', '#dcc59c'), ('22:45', '10,20,85,.7,.1,.7', 'chegadas', '#eb6263'), ('08:00', '0,0,330,.85,.3,.75', 'comandos', '#dcc59c')]
+CENAS = [('20:12', '60,-55,120,.55,-.5,.6', 'aovivo', '#d4524e'), ('20:15', '10,20,105,.6,-.15,.6', 'chegadas', '#d4524e'), ('20:21', '-35,45,125,.5,.25,.6', 'tribo', '#7cc0ff'),
+         ('20:40', '-75,-10,150,.55,.6,.6', 'tribo', '#dcc59c'), ('22:45', '10,20,85,.7,.1,.7', 'chegadas', '#d4524e'), ('08:00', '0,0,330,.85,.3,.75', 'comandos', '#dcc59c')]
 VIAS = {'da': 'aovivo', 'db': 'chegadas', 'dc': 'script'}
-AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
+AUTOMATICO = [('a_conquistas', 'a1'), ('=Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
 # Atalaion, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
 COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-', '19 s-ss', '23 s--s']),
               ('cg2', ['21 s---', '22 s---', '10 s---', '11 s---', '12 s---', '13 s---', '14 s-ww', '15 s---']),
@@ -44,7 +44,7 @@ GRAFICOS = [('ataques', 880, '/ataques', [('horas', '24')]),
             ('continentes', 1328, '/continentes', []),
             ('evolucao', 840, '/grafico tribos', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO'), ('tribo3', 'FALCÃO')]),
             ('comparar', 840, '/comparar tribos', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO')]),
-            ('saldo', 948, '/resumo', [])]
+            ('saldo', 1016, '/resumo', [])]
 # os nomes que o bot aceita nas fórmulas (Metrica.java), pela ordem de LINGUAS
 VALORES = {'pontos': 'pontos points puntos points punkte punti punkty punten',
            'aldeias': 'aldeias villages pueblos villages dorfer villaggi wioski dorpen',
@@ -213,8 +213,9 @@ def pagina(l):
     raiz = '' if l == 'pt' else '../'
 
     def mensagem(titulo, cor, corpo, antes='', depois=''):
+        titulo, _, lugar = titulo.partition(' · ')
         return (f'<div class="msg"><img class="cara" src="{raiz}img/atalaion.png" width="40" height="40" alt=""><div><p class="quem"><b>Atalaion</b> <span class="app">APP</span></p>'
-                + (f'<p>{antes}</p>' if antes else '') + f'<div class="embed" style="--c:{cor}"><h4>{titulo}</h4>{corpo}</div>{depois}</div></div>')
+                + (f'<p>{antes}</p>' if antes else '') + f'<div class="embed" style="--c:{cor}"><p class="autor"><img src="{raiz}img/atalaion.png" width="24" height="24" alt="">Atalaion{" · " + lugar if lugar else ""}</p><h4>{titulo}</h4>{corpo}</div>{depois}</div></div>')
 
     def cena(n):
         pessoa = lambda x: f'<span class="mencao">@{x}</span>'
@@ -225,23 +226,24 @@ def pagina(l):
             return (f'<li{" class=quase" if perto else ""}><b class="conta-regressiva">{falta}</b><span><strong>{quem}</strong> {onde}<i>{unidade}</i></span></li>')
         lenta = lambda *us: do_bot('{0} ou mais lenta').replace('{0}', '/'.join(do_bot(u) for u in us))
         barra = lambda nome, v, total: f'<div class="medidor" style="--w:{v / total}"><span>{nome}</span><i></i><b>{milhar(v)}</b></div>'
-        chegar = do_bot('⚔️ Ataques a chegar')
+        chegar = do_bot('Ataques a chegar')
         return [
-            lambda: mensagem(do_bot('🔴 Perdas'), '#eb6263', '<p>' + do_bot('{0} conquistou {1} a {2}').replace('{0}', f'<strong>Soeiro</strong> {de} <strong>CORVO</strong>')
-                             .replace('{1}', '<strong>512|467</strong>').replace('{2}', f'<strong>Viriato</strong> {de} <strong>LOBOS</strong>') + '</p>', defesa),
-            lambda: mensagem(f'{chegar} (3) · {mundo}', '#eb6263', '<div class="alvo"><p>🎯 498|503</p><ul>'
+            lambda: mensagem(f"{do_bot('Perdas')} · {mundo}", '#d4524e', f'<p class="terra"><strong>Forte</strong> 571|487</p><p>{do_bot("{0} pontos").replace("{0}", milhar(9512))}</p>'
+                             f'<div class="colunas"><p><b>{do_bot("Novo dono")}</b><br><strong>Soeiro</strong><br>MURO</p><p><b>{do_bot("Antigo dono")}</b><br><strong>Viriato</strong><br>LOBOS</p></div>'
+                             '<canvas class="zona" data-zona="571,487,6,3" width="800" height="380"></canvas>', defesa),
+            lambda: mensagem(f'{chegar} (3) · {mundo}', '#d4524e', '<div class="alvo"><p>498|503</p><ul>'
                              + linha('0:41:09', 'Martim', '505|486', lenta('Batedor')) + linha('1:52:30', 'Aldonça', '494|505', lenta('Aríete', 'Catapulta'))
                              + linha('2:45:12', 'Soeiro', '502|506', do_bot('Nobre')) + '</ul></div>'),
-            lambda: mensagem(do_bot('Apoio para {0}').replace('{0}', '498|503'), '#338ced', f'<p>{do_bot("Pedido por {0}").replace("{0}", pessoa("Viriato"))} · {do_bot("Até {0}").replace("{0}", "22:50")}</p>'
+            lambda: mensagem(do_bot('Apoio para {0}').replace('{0}', '498|503'), '#dcc59c', f'<p>{do_bot("Pedido por {0}").replace("{0}", pessoa("Viriato"))} · {do_bot("Até {0}").replace("{0}", "22:50")}</p>'
                              + barra(f'{milhar(14500)} / {milhar(20000)}', 14500, 20000).replace(f'<b>{milhar(14500)}</b>', '<b>73%</b>')
                              + f'<p>{do_bot("Já enviaram")}: {pessoa("Brites")} {milhar(8000)}, {pessoa("Fuas")} {milhar(6500)}</p>',
                              depois=f'<div class="comandos-msg"><span class="bom">{do_bot("Enviei apoio")}</span></div>'),
-            lambda: mensagem('⚔️ ' + do_bot('Operação'), '#e08a3c', f'<p>{t("tr_op")}</p><p><b>23:30</b></p><div class="colunas"><p><b>✅ {do_bot("Vou")} (4)</b><br>'
+            lambda: mensagem(do_bot('Operação'), '#db8f3f', f'<p>{t("tr_op")}</p><p><b>23:30</b></p><div class="colunas"><p><b>✅ {do_bot("Vou")} (4)</b><br>'
                              + ' '.join(map(pessoa, ('Viriato', 'Brites', 'Fuas', 'Geraldo'))) + f'</p><p><b>❔ {do_bot("Talvez")} (1)</b><br>{pessoa("Mécia")}</p></div>',
                              depois=f'<div class="comandos-msg"><span class="bom">{do_bot("Vou")}</span><span>{do_bot("Talvez")}</span><span>{do_bot("Não posso")}</span></div>'),
-            lambda: mensagem(do_bot('⏰ Está quase a chegar'), '#eb6263', '<div class="alvo"><p>🎯 498|503</p><ul>' + linha('0:15:00', 'Soeiro', '502|506', do_bot('Nobre'), True) + '</ul></div>',
+            lambda: mensagem(do_bot('Está quase a chegar'), '#d4524e', '<div class="alvo"><p>498|503</p><ul>' + linha('0:15:00', 'Soeiro', '502|506', do_bot('Nobre'), True) + '</ul></div>',
                              f'{pessoa("Viriato")} {defesa}'),
-            lambda: mensagem(do_bot('Resumo diário'), '#338ced', f'<img class="grafico" src="{raiz}img/{l}/saldo.webp" width="1600" height="948" loading="lazy" alt="{do_bot("Saldo de aldeias por tribo")}">'),
+            lambda: mensagem(do_bot('Resumo diário'), '#dcc59c', f'<img class="grafico" src="{raiz}img/{l}/saldo.webp" width="1600" height="1016" loading="lazy" alt="{do_bot("Saldo de aldeias por tribo")}">'),
         ][n]()
 
     def via(k):

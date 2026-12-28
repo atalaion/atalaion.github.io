@@ -1115,42 +1115,6 @@
    "pl": "Tak wygląda powiadomienie",
    "nl": "Zo ziet een melding eruit"
   },
-  "🔴 Perdas": {
-   "en": "🔴 Losses",
-   "es": "🔴 Pérdidas",
-   "fr": "🔴 Pertes",
-   "de": "🔴 Verluste",
-   "it": "🔴 Perdite",
-   "pl": "🔴 Straty",
-   "nl": "🔴 Verloren"
-  },
-  "🟢 Ganhos": {
-   "en": "🟢 Gains",
-   "es": "🟢 Ganancias",
-   "fr": "🟢 Gains",
-   "de": "🟢 Gewinne",
-   "it": "🟢 Guadagni",
-   "pl": "🟢 Zdobycze",
-   "nl": "🟢 Gewonnen"
-  },
-  "⚪ Bárbaras e internas": {
-   "en": "⚪ Barbarian and internal",
-   "es": "⚪ Bárbaras e internas",
-   "fr": "⚪ Barbares et internes",
-   "de": "⚪ Barbaren und interne",
-   "it": "⚪ Barbari e interne",
-   "pl": "⚪ Barbarzyńskie i wewnętrzne",
-   "nl": "⚪ Barbaren en interne"
-  },
-  "{0} conquistou {1} a {2}": {
-   "en": "{0} conquered {1} from {2}",
-   "es": "{0} ha conquistado {1} a {2}",
-   "fr": "{0} a conquis {1} à {2}",
-   "de": "{0} hat {1} von {2} erobert",
-   "it": "{0} ha conquistato {1} a {2}",
-   "pl": "{0} podbija {1}, poprzednio: {2}",
-   "nl": "{0} heeft {1} veroverd van {2}"
-  },
   "bárbaros": {
    "en": "barbarians",
    "es": "bárbaros",
@@ -1160,15 +1124,6 @@
    "pl": "barbarzyńcy",
    "nl": "barbaren"
   },
-  "🔥 {0}.ª em 24 h": {
-   "en": "🔥 no. {0} in 24 h",
-   "es": "🔥 {0}.ª en 24 h",
-   "fr": "🔥 {0}e en 24 h",
-   "de": "🔥 {0}. in 24 h",
-   "it": "🔥 {0}ª in 24 h",
-   "pl": "🔥 {0}. w 24 h",
-   "nl": "🔥 {0}e in 24 uur"
-  },
   "de": {
    "en": "of",
    "es": "de",
@@ -1177,15 +1132,6 @@
    "it": "di",
    "pl": "z",
    "nl": "van"
-  },
-  "🛡️ Sob ataque": {
-   "en": "🛡️ Under attack",
-   "es": "🛡️ Bajo ataque",
-   "fr": "🛡️ Attaqué",
-   "de": "🛡️ Unter Beschuss",
-   "it": "🛡️ Sotto attacco",
-   "pl": "🛡️ Pod atakiem",
-   "nl": "🛡️ Onder vuur"
   },
   "Ver aldeias": {
    "en": "Show villages",
@@ -1285,15 +1231,6 @@
    "it": "Conta le tue truppe e, se vuoi, le somma a quelle della tribù",
    "pl": "Liczy twoje wojska i, jeśli chcesz, dodaje je do plemiennych",
    "nl": "Telt je troepen en voegt ze, als je wilt, toe aan die van de stam"
-  },
-  "⚔️ Ataques a chegar": {
-   "en": "⚔️ Incoming attacks",
-   "es": "⚔️ Ataques en camino",
-   "fr": "⚔️ Attaques en approche",
-   "de": "⚔️ Eintreffende Angriffe",
-   "it": "⚔️ Attacchi in arrivo",
-   "pl": "⚔️ Nadchodzące ataki",
-   "nl": "⚔️ Inkomende aanvallen"
   },
   "{0} ou mais lenta": {
    "en": "{0} or slower",
@@ -1952,15 +1889,6 @@
    "pl": "Ataki trafiają na ten kanał. Nikomu nie pokazuj kodu: kto go ma, pisze tu w twoim imieniu. Poprzedni już nie działa.",
    "nl": "De aanvallen komen in dit kanaal. Laat de code aan niemand zien: wie hem heeft, schrijft hier namens jou. De vorige werkt niet meer."
   },
-  "⏰ Está quase a chegar": {
-   "en": "⏰ About to land",
-   "es": "⏰ Está a punto de llegar",
-   "fr": "⏰ Arrivée imminente",
-   "de": "⏰ Schlägt gleich ein",
-   "it": "⏰ Sta per arrivare",
-   "pl": "⏰ Zaraz wejdzie",
-   "nl": "⏰ Bijna binnen"
-  },
   "Saldo de aldeias por tribo": {
    "en": "Village balance by tribe",
    "es": "Saldo de aldeas por tribu",
@@ -1969,6 +1897,87 @@
    "it": "Saldo villaggi per tribù",
    "pl": "Bilans wiosek według plemienia",
    "nl": "Dorpensaldo per stam"
+  },
+  "Bárbaras e internas": {
+   "en": "Barbarian and internal",
+   "es": "Bárbaras e internas",
+   "fr": "Barbares et internes",
+   "de": "Barbaren und interne",
+   "it": "Barbari e interne",
+   "pl": "Barbarzyńskie i wewnętrzne",
+   "nl": "Barbaren en interne"
+  },
+  "{0}.ª em 24 h": {
+   "en": "no. {0} in 24 h",
+   "es": "{0}.ª en 24 h",
+   "fr": "{0}e en 24 h",
+   "de": "{0}. in 24 h",
+   "it": "{0}ª in 24 h",
+   "pl": "{0}. w 24 h",
+   "nl": "{0}e in 24 uur"
+  },
+  "Perdas": {
+   "en": "Losses",
+   "es": "Pérdidas",
+   "fr": "Pertes",
+   "de": "Verluste",
+   "it": "Perdite",
+   "pl": "Straty",
+   "nl": "Verloren"
+  },
+  "Sob ataque": {
+   "en": "Under attack",
+   "es": "Bajo ataque",
+   "fr": "Attaqué",
+   "de": "Unter Beschuss",
+   "it": "Sotto attacco",
+   "pl": "Pod atakiem",
+   "nl": "Onder vuur"
+  },
+  "Ganhos": {
+   "en": "Gains",
+   "es": "Ganancias",
+   "fr": "Gains",
+   "de": "Gewinne",
+   "it": "Guadagni",
+   "pl": "Zdobycze",
+   "nl": "Gewonnen"
+  },
+  "Está quase a chegar": {
+   "en": "About to land",
+   "es": "Está a punto de llegar",
+   "fr": "Arrivée imminente",
+   "de": "Schlägt gleich ein",
+   "it": "Sta per arrivare",
+   "pl": "Zaraz wejdzie",
+   "nl": "Bijna binnen"
+  },
+  "Novo dono": {
+   "en": "New owner",
+   "es": "Nuevo dueño",
+   "fr": "Nouveau propriétaire",
+   "de": "Neuer Besitzer",
+   "it": "Nuovo proprietario",
+   "pl": "Nowy właściciel",
+   "nl": "Nieuwe eigenaar"
+  },
+  "Antigo dono": {
+   "en": "Previous owner",
+   "es": "Dueño anterior",
+   "fr": "Ancien propriétaire",
+   "de": "Vorheriger Besitzer",
+   "it": "Proprietario precedente",
+   "pl": "Poprzedni właściciel",
+   "nl": "Vorige eigenaar"
+  },
+  "{0} pontos": {
+   "en": "{0} points",
+   "es": "{0} puntos",
+   "fr": "{0} points",
+   "de": "{0} Punkte",
+   "it": "{0} punti",
+   "pl": "Punkty: {0}",
+   "nl": "{0} punten"
   }
  }
 }
