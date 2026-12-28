@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{codigo}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nv_h}} | Atalaion</title>
+<meta name="description" content="{{nv_d}}">
+<link rel="canonical" href="{{endereco}}">
+{{alternativas}}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{nv_h}} | Atalaion">
+<meta property="og:description" content="{{nv_d}}">
+<meta property="og:url" content="{{endereco}}">
+<meta property="og:image" content="https://atalaion.github.io/img/atalaion-partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#08080a">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, fica de noite */ }</script>
+<link rel="icon" href="{{raiz}}img/atalaion.png">
+<link rel="preload" href="{{raiz}}fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{raiz}}fontes/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{raiz}}estilo.css">
+</head>
+<body>
+<a class="saltar" href="#conteudo">{{saltar}}</a>
+
+<header class="topo vidro">
+  <a class="marca" href="{{casa}}"><img src="{{raiz}}img/atalaion.png" width="36" height="36" alt="">Atalaion</a>
+  <a class="voltar" href="{{casa}}">{{nv_pag}}</a>
+  <details class="linguas escolha-lingua">
+    <summary aria-label="{{lingua}}: {{lingua_atual}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{l}}</span></summary>
+    <div class="lista-linguas">{{linguas}}</div>
+  </details>
+  <button class="tema" type="button" aria-label="{{tema}}" title="{{tema}}" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar}}</a>
+</header>
+
+<main id="conteudo" class="novidades faixa">
+  <h1>{{nv_h}}</h1>
+  <p>{{nv_i}}</p>
+  <fieldset class="escolha-novas">
+    <legend>{{nv_ver}}</legend>
+    <label><input type="radio" name="novas" value="tudo" checked>{{nv_tudo}}</label>
+    <label><input type="radio" name="novas" value="bot">{{nv_bot}}</label>
+    <label><input type="radio" name="novas" value="site">{{nv_site}}</label>
+  </fieldset>
+  {{novidades}}
+</main>
+
+<footer><p class="faixa">{{rodape}}</p></footer>
+<script src="{{raiz}}novidades.js" defer></script>
+</body>
+</html>

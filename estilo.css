@@ -555,6 +555,37 @@ main > .fim { display: grid; place-content: center; justify-items: center; gap: 
 .fim img { border-radius: 50%; box-shadow: 0 0 120px light-dark(rgb(0 0 0 / .18), rgb(255 255 255 / .16)); }
 .fim .botao { font-size: 1.1875rem; }
 footer { padding: 0 0 2.4rem; color: var(--suave); font-size: .9375rem; }
+footer p + p { margin-top: .6rem; }
+.frase .nota { margin-top: 1.1rem; font-size: 1rem; }
+
+/* ---- Novidades: o dia à esquerda, o que mudou à direita ---- */
+.voltar { margin: 0 auto 0 1.2rem; padding: .5rem .72rem; border-radius: 99px; text-decoration: none; font-weight: 520; }
+.voltar:hover { background: var(--reflexo); }
+main.novidades { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.novidades > p { font-size: 1.1875rem; color: var(--suave); }
+.escolha-novas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0 0; padding: 0; border: 0; }
+.escolha-novas legend { float: left; margin-right: .6rem; padding: .5rem 0; color: var(--suave); }
+.escolha-novas label { position: relative; padding: .5rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--risco); font-weight: 560; cursor: pointer; }
+.escolha-novas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.escolha-novas label:has(:checked) { background: var(--metal); color: var(--no-metal); }
+.escolha-novas label:has(:focus-visible) { outline: 3px solid var(--bronze); outline-offset: 3px; }
+.novidades section { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem 3rem; margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--risco); }
+.novidades h2 { position: sticky; top: 6.5rem; align-self: start; font-size: 1.5rem; line-height: 1.25; letter-spacing: 0; }
+.novidades article { scroll-margin-top: 6.5rem; }
+.novidades article + article { margin-top: 2.2rem; }
+.novidades h3 { font: 400 1.5rem/1.25 Marcellus, serif; color: var(--bronze); }
+.novidades article:target h3 { text-decoration: underline; text-underline-offset: 6px; }
+.novidades ul { display: grid; gap: .5rem; max-width: 68ch; margin: .7rem 0 0; padding-left: 1.2rem; }
+.novidades li::marker { color: var(--bronze); }
+.novidades:has([value=bot]:checked) :is(.site, section:not(:has(.bot))), .novidades:has([value=site]:checked) :is(.bot, section:not(:has(.site))) { display: none; }
+.novidades:has([value=bot]:checked) .site + .bot, .novidades:has([value=site]:checked) .bot + .site { margin-top: 0; }
+@media (max-width: 700px) {
+  .novidades section { grid-template-columns: minmax(0, 1fr); }
+  .novidades h2 { position: static; }
+  .voltar { display: none; }
+  .novidades ~ footer { padding-top: 0; }
+  .topo:has(+ .novidades) .marca { margin-right: auto; }
+}
 footer p { margin-block: 0; max-width: none; text-align: center; }
 
 /* ---- Movimento ---- */

@@ -35,7 +35,7 @@
   </nav>
   <details class="linguas indice">
     <summary aria-label="{{menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
-    <nav class="lista-linguas" aria-label="{{menu}}">{{menu_links}}</nav>
+    <nav class="lista-linguas" aria-label="{{menu}}">{{menu_links}}<a href="novidades/">{{nv_h}}</a></nav>
   </details>
   <button class="abrir-procura" type="button" aria-label="{{pq_abrir}}" title="{{pq_abrir}} (Ctrl K)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   <details class="linguas escolha-lingua">
@@ -58,6 +58,7 @@
         <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar_longo}}</a>
         <a class="botao claro vidro liquido" href="#noite">{{ver_como}}</a>
       </p>
+      <p class="nota"><a href="novidades/">{{nv_da}}</a></p>
       <p class="sugestao" hidden></p>
     </div>
     <div class="avisos-mapa vidro liquido">
@@ -352,7 +353,7 @@
   <p class="nada" role="status" hidden>{{pq_nada}}</p>
 </dialog>
 
-<footer><p class="faixa">{{rodape}}</p></footer>
+<footer><p class="faixa">{{rodape}}</p><p class="faixa"><a href="novidades/">{{nv_da}}</a></p></footer>
 
 <script type="application/json" id="textos">{{json}}</script>
 <script src="{{raiz}}mapa.js" defer></script>

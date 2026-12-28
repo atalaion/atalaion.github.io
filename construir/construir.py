@@ -99,12 +99,40 @@ NOMES = {x['id']: x['n'] for c in comandos.values() for v in c['v'] for x in (*(
 DO_SCRIPT = {l: json.loads(j) for l, j in re.findall(r'^    (\w\w): (\{.*\}),?$', (AQUI.parent / 'atalaion.user.js').read_text('utf8'), re.M)}
 modelo = (AQUI / 'modelo.html').read_text('utf8')
 # A versão no endereço evita que uma página nova apanhe o estilo ou o código antigos guardados no navegador.
-modelo = re.sub(r'(?<=\{\{raiz\}\})(\w+\.(?:js|css))(?=")', lambda m: f'{m[1]}?v={zlib.crc32((AQUI.parent / m[1]).read_bytes().replace(bytes([13]), b"")):08x}', modelo)
+com_versao = lambda s: re.sub(r'(?<=\{\{raiz\}\})(\w+\.(?:js|css))(?=")', lambda m: f'{m[1]}?v={zlib.crc32((AQUI.parent / m[1]).read_bytes().replace(bytes([13]), b"")):08x}', s)
+modelo = com_versao(modelo)
+modelo_novas = com_versao((AQUI / 'novidades.html').read_text('utf8'))
 textos = {}
 for linha in (AQUI / 'textos.txt').read_text('utf8').splitlines():
     chave, *resto = linha.split('¦')
     assert len(resto) == len(LINGUAS), chave
     textos[chave] = dict(zip(LINGUAS, resto))
+
+NOVAS = []  # (bot ou site, versão, dia, mudanças)
+for linha in (AQUI / 'novidades.txt').read_text('utf8').splitlines():
+    if linha.startswith('= '):
+        quem, *versao, dia = linha[2:].split()
+        NOVAS.append((quem, ''.join(versao), dia, []))
+    elif linha and linha[0] != '#':
+        assert linha.count('¦') == len(LINGUAS) - 1, linha
+        NOVAS[-1][3].append(dict(zip(LINGUAS, linha.split('¦'))))
+assert [n[2] for n in NOVAS] == sorted((n[2] for n in NOVAS), reverse=True), 'novidades.txt: as mais recentes vêm primeiro'
+MESES = {l: m.split() for l, m in {
+    'pt': 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro',
+    'en': 'January February March April May June July August September October November December',
+    'es': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+    'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre',
+    'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember',
+    'it': 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
+    'pl': 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia',
+    'nl': 'januari februari maart april mei juni juli augustus september oktober november december'}.items()}
+
+
+def data(dia, l):
+    a, m, d = map(int, dia.split('-'))
+    if l == 'fr' and d == 1:
+        d = '1er'
+    return {'pt': '{} de {} de {}', 'es': '{} de {} de {}', 'de': '{}. {} {}'}.get(l, '{} {} {}').format(d, MESES[l][m - 1], a)
 
 
 def comparacao(t):
@@ -147,7 +175,10 @@ def pagina(l):
             f' <span><i>{opcao(o)}:</i> {html.escape(formula(v[1:]) if v[0] == "=" else v)}</span>' for o, v in opcoes)
 
     def t(chave):
-        s = textos[chave][l].replace('{n}', str(sum(n for _, n in MERCADOS)))
+        return tratar(textos[chave][l])
+
+    def tratar(s):
+        s = s.replace('{n}', str(sum(n for _, n in MERCADOS)))
         s = re.sub(r'\{=([^}]+)\}', lambda m: f'<b>{do_bot(m[1])}</b>', s)
         s = re.sub(r'\{-(\w+)\}', lambda m: f'<b>{opcao(m[1])}</b>', s)
         return re.sub(r'\{/([\w ]+)\}', lambda m: f'<code>{inteiro("/" + m[1])}</code>', s)
@@ -258,6 +289,12 @@ def pagina(l):
     daqui = lambda x: raiz + ('' if x == 'pt' else x + '/') or './'
     partes = {
         'menu_links': ''.join(f'<a href="#{s}">{t(k)}</a>' for s, k in SECCOES),
+        'nv_da': t('nv_da').replace('{v}', next(v for q, v, _, _ in NOVAS if q == 'bot')),
+        'novidades': ''.join(
+            f'<section><h2><time datetime="{dia}">{data(dia, l)}</time></h2><div>' + ''.join(
+                f'<article class="{q}"' + (f' id="v{v}"' if v else '') + f'><h3>{"Bot " + v if v else t("nv_site")}</h3><ul>'
+                + ''.join(f'<li>{tratar(m[l])}</li>' for m in ms) + '</ul></article>' for q, v, d, ms in NOVAS if d == dia) + '</div></section>'
+            for dia in dict.fromkeys(n[2] for n in NOVAS)),
         'lingua_atual': LINGUAS[l], 'codigo': 'pt-PT' if l == 'pt' else l, 'raiz': raiz, 'l': l, 'endereco': endereco(l),
         'alternativas': '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{endereco(x)}">' for x in LINGUAS)
         + f'\n<link rel="alternate" hreflang="x-default" href="{endereco("en")}">',
@@ -322,20 +359,24 @@ def pagina(l):
                'bot': {k: do_bot(k) for k in bot['textos'] if k in ('/configurar', '/vigiar') or k[0] != '/' and k not in bot['descricoes'].values()}},
             ensure_ascii=False).replace('<', '\\u003c'),
     }
-    def trocar(m):
-        k = m[1]
-        return partes[k] if k in partes else t(k)
-
-    s = re.sub(r'\{\{(\w+)\}\}', trocar, modelo)
-    destino = AQUI.parent / ('index.html' if l == 'pt' else f'{l}/index.html')
-    destino.parent.mkdir(exist_ok=True)
-    destino.write_text(s, 'utf8', newline='\n')
+    # as novidades estão uma pasta abaixo da página principal de cada língua
+    partes_novas = partes | {
+        'raiz': raiz + '../', 'casa': '../', 'endereco': endereco(l) + 'novidades/',
+        'alternativas': '\n'.join(f'<link rel="alternate" hreflang="{x}" href="{endereco(x)}novidades/">' for x in LINGUAS)
+        + f'\n<link rel="alternate" hreflang="x-default" href="{endereco("en")}novidades/">',
+        'linguas': ''.join(f'<a href="{raiz}../{"" if x == "pt" else x + "/"}novidades/" lang="{x}" hreflang="{x}"{" aria-current=page" if x == l else ""}>{n}</a>'
+                           for x, n in LINGUAS.items())}
+    pasta = AQUI.parent / ('' if l == 'pt' else l)
+    for molde, valores, destino in ((modelo, partes, pasta / 'index.html'), (modelo_novas, partes_novas, pasta / 'novidades' / 'index.html')):
+        s = re.sub(r'\{\{(\w+)\}\}', lambda m: valores[m[1]] if m[1] in valores else t(m[1]), molde)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(s, 'utf8', newline='\n')
 
 
 for l in LINGUAS:
     pagina(l)
-usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"""['"](\w+)['"]""", pathlib.Path(__file__).read_text('utf8')))
+usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo + modelo_novas)) | set(re.findall(r"""['"](\w+)['"]""", pathlib.Path(__file__).read_text('utf8')))
 sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d+|t\d+p|n\d|n\d_h|[qr]\d+|gl\dt?|d\w_\w|d_l\d|g_od\w|cr_\w+|m_metricas|m_guerra)', k)]
 if sobram:
     print('textos sem uso:', ', '.join(sobram))
-print(len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')
+print(2 * len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')

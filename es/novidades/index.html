@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novedades | Atalaion</title>
+<meta name="description" content="Qué ha cambiado en Atalaion, versión a versión: el bot de Discord y el sitio.">
+<link rel="canonical" href="https://atalaion.github.io/es/novidades/">
+<link rel="alternate" hreflang="pt" href="https://atalaion.github.io/novidades/">
+<link rel="alternate" hreflang="en" href="https://atalaion.github.io/en/novidades/">
+<link rel="alternate" hreflang="es" href="https://atalaion.github.io/es/novidades/">
+<link rel="alternate" hreflang="fr" href="https://atalaion.github.io/fr/novidades/">
+<link rel="alternate" hreflang="de" href="https://atalaion.github.io/de/novidades/">
+<link rel="alternate" hreflang="it" href="https://atalaion.github.io/it/novidades/">
+<link rel="alternate" hreflang="pl" href="https://atalaion.github.io/pl/novidades/">
+<link rel="alternate" hreflang="nl" href="https://atalaion.github.io/nl/novidades/">
+<link rel="alternate" hreflang="x-default" href="https://atalaion.github.io/en/novidades/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Novedades | Atalaion">
+<meta property="og:description" content="Qué ha cambiado en Atalaion, versión a versión: el bot de Discord y el sitio.">
+<meta property="og:url" content="https://atalaion.github.io/es/novidades/">
+<meta property="og:image" content="https://atalaion.github.io/img/atalaion-partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#08080a">
+<script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch { /* sem memória, fica de noite */ }</script>
+<link rel="icon" href="../../img/atalaion.png">
+<link rel="preload" href="../../fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fontes/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css?v=64f2abe4">
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar al contenido</a>
+
+<header class="topo vidro">
+  <a class="marca" href="../"><img src="../../img/atalaion.png" width="36" height="36" alt="">Atalaion</a>
+  <a class="voltar" href="../">Página principal</a>
+  <details class="linguas escolha-lingua">
+    <summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>es</span></summary>
+    <div class="lista-linguas"><a href="../../novidades/" lang="pt" hreflang="pt">Português</a><a href="../../en/novidades/" lang="en" hreflang="en">English</a><a href="../../es/novidades/" lang="es" hreflang="es" aria-current=page>Español</a><a href="../../fr/novidades/" lang="fr" hreflang="fr">Français</a><a href="../../de/novidades/" lang="de" hreflang="de">Deutsch</a><a href="../../it/novidades/" lang="it" hreflang="it">Italiano</a><a href="../../pl/novidades/" lang="pl" hreflang="pl">Polski</a><a href="../../nl/novidades/" lang="nl" hreflang="nl">Nederlands</a></div>
+  </details>
+  <button class="tema" type="button" aria-label="Cambiar entre día y noche" title="Cambiar entre día y noche" hidden>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="botao pequeno" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">Añadir</a>
+</header>
+
+<main id="conteudo" class="novidades faixa">
+  <h1>Novedades</h1>
+  <p>Todo lo que ha cambiado, de lo más reciente a lo más antiguo. En Discord, <code>/version</code> dice qué versión está funcionando.</p>
+  <fieldset class="escolha-novas">
+    <legend>Mostrar</legend>
+    <label><input type="radio" name="novas" value="tudo" checked>Todo</label>
+    <label><input type="radio" name="novas" value="bot">Bot</label>
+    <label><input type="radio" name="novas" value="site">Sitio</label>
+  </fieldset>
+  <section><h2><time datetime="2026-12-28">28 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Esta página, con todo lo que cambia en el bot y en el sitio</li><li>Una sección que explica cada color de los mapas</li><li>Una noche de guerra contada hora a hora, con los avisos del bot</li><li>De dónde vienen los datos, qué significan las siglas y una búsqueda en todo el sitio</li></ul></article><article class="bot" id="v1.9.0"><h3>Bot 1.9.0</h3><ul><li>El mapa de los avisos distingue a quien conquistó, su tribu, los aliados y los enemigos: <code>/configurar</code></li><li>Defines las tribus aliadas y enemigas en <b>Alianzas</b>, en <code>/configurar</code></li></ul></article><article class="bot" id="v1.8.0"><h3>Bot 1.8.0</h3><ul><li>Eliges lo que muestran los avisos y el resumen diario, con o sin mapa: <code>/configurar</code></li><li>La leyenda del mapa indica cuál es el pueblo conquistado</li></ul></article><article class="bot" id="v1.7.0"><h3>Bot 1.7.0</h3><ul><li>Los avisos de conquista traen un mapa de la zona, con quién ganó y quién perdió</li><li>Tarjetas y gráficos rediseñados</li></ul></article></div></section><section><h2><time datetime="2026-12-27">27 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Nuevo aspecto, nuevo logo y nueva dirección</li><li>Cada comando muestra todos los parámetros, con ejemplos para copiar</li><li>Demostraciones del script, las operaciones, las reservas, el apoyo y los mensajes</li></ul></article><article class="bot" id="v1.6.2"><h3>Bot 1.6.2</h3><ul><li>Configuración en privado: nada aparece en el servidor antes de que elijas el canal</li></ul></article><article class="bot" id="v1.6.1"><h3>Bot 1.6.1</h3><ul><li>El bot pasa a llamarse Atalaion</li></ul></article><article class="bot" id="v1.6.0"><h3>Bot 1.6.0</h3><ul><li>Operaciones en las que cada uno dice si va: <code>/operacion</code></li><li>Pueblos reservados, para que no vayan dos nobles al mismo: <code>/reserva</code></li><li>Peticiones de apoyo con lo que ya se ha enviado: <code>/apoyo</code></li><li>Mensajes programados, repetidos y con datos del juego: <code>/mensaje</code></li></ul></article></div></section><section><h2><time datetime="2026-12-26">26 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Conquistas en directo y comparación con otros bots</li><li>Demostración de los ataques en camino, que cruzan el mapa</li></ul></article><article class="bot" id="v1.5.0"><h3>Bot 1.5.0</h3><ul><li>Un script opcional que envía los ataques y las tropas por ti: <code>/script</code></li></ul></article><article class="bot" id="v1.4.0"><h3>Bot 1.4.0</h3><ul><li>Los ataques en camino de la tribu en un solo tablero: <code>/llegadas</code></li><li>Tus tropas y la suma de la tribu: <code>/tropas</code></li></ul></article></div></section><section><h2><time datetime="2026-12-25">25 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Mapa del mundo en 3D, para explorar</li></ul></article></div></section><section><h2><time datetime="2026-12-24">24 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Simulación de la configuración, lista de comandos y guía</li></ul></article><article class="bot" id="v1.3.0"><h3>Bot 1.3.0</h3><ul><li>Métricas a tu medida, escritas como una cuenta: <code>/metrica</code></li><li>Gráficos nuevos: <code>/guerra</code>, <code>/actividad</code>, <code>/continentes</code> y <code>/dispersion</code></li></ul></article><article class="bot" id="v1.2.0"><h3>Bot 1.2.0</h3><ul><li>Todo se configura en un solo sitio: <code>/configurar</code></li></ul></article></div></section><section><h2><time datetime="2026-12-23">23 de diciembre de 2026</time></h2><div><article class="site"><h3>Sitio</h3><ul><li>Primer sitio, en ocho idiomas, con modo de día y de noche y calculadora de ataques</li></ul></article><article class="bot" id="v1.1.0"><h3>Bot 1.1.0</h3><ul><li>Bienvenida cuando el bot entra en un servidor</li><li><code>/version</code> muestra la versión y las novedades</li></ul></article><article class="bot" id="v1.0"><h3>Bot 1.0</h3><ul><li>Todos los mundos de todos los países, en ocho idiomas</li><li>Quién está siendo atacado, tiempos de viaje, objetivos y recordatorios</li><li>Informes públicos mostrados en el canal</li></ul></article></div></section>
+</main>
+
+<footer><p class="faixa">Proyecto no oficial y gratuito, hecho para la comunidad. Sin relación con InnoGames; Tribal Wars es una marca de InnoGames.</p></footer>
+<script src="../../novidades.js?v=9c781af5" defer></script>
+</body>
+</html>
