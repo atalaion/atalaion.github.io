@@ -231,7 +231,7 @@ def pagina(l):
         return [
             lambda: mensagem(f"{do_bot('Perdas')} · {mundo}", '#d4524e', f'<p class="terra"><strong>Forte</strong> 571|487</p><p>{do_bot("{0} pontos").replace("{0}", milhar(9512))}</p>'
                              f'<div class="colunas"><p><b>{do_bot("Novo dono")}</b><br><strong>Soeiro</strong><br>MURO</p><p><b>{do_bot("Antigo dono")}</b><br><strong>Viriato</strong><br>LOBOS</p></div>'
-                             '<canvas class="zona" data-zona="571,487,6,3" width="800" height="380"></canvas>', defesa),
+                             '<canvas class="zona" data-zona="571,487,6,3" data-quem="Soeiro" width="800" height="380"></canvas>', defesa),
             lambda: mensagem(f'{chegar} (3) · {mundo}', '#d4524e', '<div class="alvo"><p>498|503</p><ul>'
                              + linha('0:41:09', 'Martim', '505|486', lenta('Batedor')) + linha('1:52:30', 'Aldonça', '494|505', lenta('Aríete', 'Catapulta'))
                              + linha('2:45:12', 'Soeiro', '502|506', do_bot('Nobre')) + '</ul></div>'),
@@ -290,7 +290,7 @@ def pagina(l):
         'siglas': ''.join(f'<div><dt>{t(f"gl{n}")}</dt><dd>{t(f"gl{n}t")}</dd></div>' for n in range(1, 7)),
         'faq': ''.join(f'<details name="faq"><summary>{t(f"q{n}")}</summary><p>{t(f"r{n}")}</p></details>' for n in (6, 1, 8, 7, 2, 3, 12, 9, 10, 5, 4, 11)),
         'legenda': ''.join(f'<li><button type="button" data-foco="{k}" aria-pressed="false"><i class="cor-{k}"></i><b>{t("cr_" + k)}</b><span>{t(f"cr_{k}_t")}</span></button></li>'
-                           for k in ('ganhou', 'perdeu', 'alvo', 'outros', 'barbaras')),
+                           for k in ('alvo', 'jogador', 'tribo', 'aliados', 'inimigos', 'outros', 'barbaras')),
         'barras_cor': ''.join(f'<li style="--c:{c}">{x}</li>' for c, x in zip(('#4fae7b', '#d4524e', '#8a8b94', '#dcc59c'), t('cr_b').split('|'))),
         'cores_mapa': ''.join(f'<li style="--c:{c}">{n}</li>' for c, n in zip(('#ba9445', '#4588d8', '#d1604c', '#2fae90', '#a57be6'), TRIBOS)),
         'cores_site': ''.join(f'<li style="--c:light-dark({d},{c})">{n}</li>' for n, d, c in zip(
@@ -299,7 +299,7 @@ def pagina(l):
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 8, 9, 2, 3, 4, 5, 6, 7)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 11, 8, 9, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',

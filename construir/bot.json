@@ -2086,6 +2086,60 @@
    "it": "Segna cosa vuoi vedere in ogni avviso di conquista. Vale anche per i canali di /{0}.\\n\\nSenza suono, l’avviso arriva lo stesso, ma in silenzio. Una perdita che chiama un ruolo suona sempre.",
    "pl": "Zaznacz, co chcesz widzieć w każdym powiadomieniu o podboju. Dotyczy to też kanałów /{0}.\\n\\nBez dźwięku powiadomienie i tak przyjdzie, tylko po cichu. Strata, która wzywa rolę, zawsze ma dźwięk.",
    "nl": "Vink aan wat je in elke veroveringsmelding wilt zien. Dit geldt ook voor de kanalen van /{0}.\\n\\nZonder geluid komt de melding gewoon aan, maar stil. Een verlies dat een rol oproept, maakt altijd geluid."
+  },
+  "Alianças": {
+   "en": "Alliances",
+   "es": "Alianzas",
+   "fr": "Alliances",
+   "de": "Bündnisse",
+   "it": "Alleanze",
+   "pl": "Sojusze",
+   "nl": "Allianties"
+  },
+  "Aliados": {
+   "en": "Allies",
+   "es": "Aliados",
+   "fr": "Alliés",
+   "de": "Verbündete",
+   "it": "Alleati",
+   "pl": "Sojusznicy",
+   "nl": "Bondgenoten"
+  },
+  "Inimigos": {
+   "en": "Enemies",
+   "es": "Enemigos",
+   "fr": "Ennemis",
+   "de": "Feinde",
+   "it": "Nemici",
+   "pl": "Wrogowie",
+   "nl": "Vijanden"
+  },
+  "por definir": {
+   "en": "not set",
+   "es": "sin definir",
+   "fr": "non définies",
+   "de": "nicht festgelegt",
+   "it": "non definite",
+   "pl": "nie ustawiono",
+   "nl": "niet ingesteld"
+  },
+  "Diz-me que tribos estão convosco e quais estão contra vós. No mapa dos avisos, cada lado fica com a sua cor. As tuas tribos já contam do vosso lado.": {
+   "en": "Tell me which tribes are with you and which are against you. On the alert map, each side gets its own colour. Your tribes already count on your side.",
+   "es": "Dime qué tribus están con vosotros y cuáles en contra. En el mapa de los avisos, cada bando tiene su color. Tus tribus ya cuentan en vuestro bando.",
+   "fr": "Dis-moi quelles tribus sont avec vous et lesquelles sont contre vous. Sur la carte des alertes, chaque camp a sa couleur. Tes tribus comptent déjà dans votre camp.",
+   "de": "Sag mir, welche Stämme auf eurer Seite sind und welche gegen euch. Auf der Karte der Meldungen bekommt jede Seite ihre Farbe. Deine Stämme zählen schon zu eurer Seite.",
+   "it": "Dimmi quali tribù stanno con voi e quali contro di voi. Sulla mappa degli avvisi, ogni parte ha il suo colore. Le tue tribù contano già dalla vostra parte.",
+   "pl": "Powiedz mi, które plemiona są z wami, a które przeciw wam. Na mapie w powiadomieniach każda strona ma swój kolor. Twoje plemiona już liczą się po waszej stronie.",
+   "nl": "Vertel me welke stammen aan jullie kant staan en welke tegen jullie zijn. Op de kaart van de meldingen krijgt elke kant een eigen kleur. Je eigen stammen tellen al mee aan jullie kant."
+  },
+  "Não está na lista": {
+   "en": "Not in the list",
+   "es": "No está en la lista",
+   "fr": "Pas dans la liste",
+   "de": "Nicht in der Liste",
+   "it": "Non è nell'elenco",
+   "pl": "Nie ma na liście",
+   "nl": "Niet in de lijst"
   }
  }
 }

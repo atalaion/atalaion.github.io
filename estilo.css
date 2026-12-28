@@ -175,6 +175,7 @@ h1 span { display: inline-block; }
 .comandos-msg .azul { background: #5865f2; } .comandos-msg .azul:hover { background: #4752c4; }
 .comandos-msg button:disabled { opacity: .5; cursor: not-allowed; }
 .discord fieldset { display: flex; flex-wrap: wrap; gap: .4rem; width: 100%; margin: 0; padding: 0; border: 0; }
+.discord legend { float: left; width: 100%; padding: 0; color: #fff; font-weight: 600; }
 .discord fieldset label { display: flex; align-items: center; gap: .45rem; padding: .4rem .7rem; border-radius: 4px; background: #1e1f22; cursor: pointer; }
 .discord fieldset label:has(:checked) { background: #3c4270; color: #fff; }
 .discord fieldset label:has(:focus-visible) { outline: 3px solid #dcb06a; }
@@ -269,15 +270,15 @@ h1 span { display: inline-block; }
 .leitura { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 3rem; padding: clamp(1rem, 2.4vw, 2.25rem); }
 .leitura .zona { border-radius: 14px; }
 .legenda, .mais-cores ul { margin: 0; padding: 0; list-style: none; }
-.legenda button { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); gap: 0 1rem; width: 100%; padding: .8rem 1rem; border: 0; border-radius: 16px; background: none; text-align: left; line-height: 1.45; transition: background .2s; }
+.legenda button { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); gap: 0 1rem; width: 100%; padding: .55rem 1rem; border: 0; border-radius: 16px; background: none; text-align: left; line-height: 1.45; transition: background .2s; }
 .legenda button:hover { background: var(--reflexo); }
 .legenda button[aria-pressed=true] { background: var(--cava); box-shadow: inset 0 0 0 1px var(--bronze); }
 .legenda i { grid-row: 1 / 3; width: 1.35rem; height: 1.35rem; margin-top: .05rem; border-radius: 6px; }
 .legenda b { font-weight: 650; }
 .legenda span { color: var(--suave); }
-.cor-ganhou { background: #ba9445; } .cor-perdeu { background: #d1604c; } .cor-outros { background: #5b5c66; }
+.cor-jogador { background: #e3b341; } .cor-tribo { background: #2f6fd0; } .cor-aliados { background: #8fc4f2; } .cor-inimigos { background: #d1604c; } .cor-outros { background: #5b5c66; }
 .cor-barbaras { background: #303038; box-shadow: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / .16)); }
-.legenda .cor-alvo { border: 2px solid light-dark(#a8873f, #f3e2bd); border-radius: 50%; background: radial-gradient(circle, #ba9445 0 36%, transparent 40%); }
+.legenda .cor-alvo { border: 2px solid light-dark(#a8873f, #f3e2bd); border-radius: 50%; background: radial-gradient(circle, #e3b341 0 36%, transparent 40%); }
 .mais-cores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.5rem; padding-block: clamp(1.25rem, 3vw, 2.25rem); }
 .mais-cores > div { padding-inline: clamp(1.25rem, 3vw, 2.25rem); }
 .mais-cores > div + div { border-left: 1px solid var(--risco); }
