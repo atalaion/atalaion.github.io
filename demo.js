@@ -376,7 +376,7 @@
       el('div', {}, el('p', { className: 'quem' }, el('b', { textContent: 'Atalaion' }), ' ', el('span', { className: 'app', textContent: 'APP' })), e));
   };
 
-  let abertos = [], original = '', relogios = 0;
+  let abertos = [], original = '', relogios = 0, estreou = false; // da primeira vez, o quadro enche-se sozinho
   const vazio = () => { quadro.replaceChildren(el('p', { className: 'silencio', textContent: T.ch_vazio })); };
 
   /** Os ataques agrupados por aldeia atacada; cada um fica com a sua linha e a sua contagem. */
@@ -463,7 +463,7 @@
   });
   pagina.addEventListener('paste', () => setTimeout(ler));
   escolhas.forEach((e) => e.addEventListener('change', () => { clearInterval(relogios); abertos = []; apontados = []; dito.textContent = ''; renovar(); vazio(); redesenhar(); }));
-  new IntersectionObserver(([e]) => { apontar = e.isIntersecting; if (apontar && !abertos.length && pagina.value === original && document.activeElement !== pagina) renovar(); redesenhar(); }, { rootMargin: '-25% 0px' }).observe(seccao);
+  new IntersectionObserver(([e]) => { apontar = e.isIntersecting; if (apontar && !abertos.length && pagina.value === original && document.activeElement !== pagina) { renovar(); if (!estreou) { estreou = true; ler(); } } redesenhar(); }, { rootMargin: '-25% 0px' }).observe(seccao);
   seccao.querySelector('.canal b').textContent = T.canais.split(',')[1];
   renovar(); vazio();
   seccao.querySelector('.demo-colar').hidden = false;

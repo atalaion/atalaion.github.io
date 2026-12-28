@@ -37,6 +37,7 @@
     <summary aria-label="{{menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
     <nav class="lista-linguas" aria-label="{{menu}}">{{menu_links}}</nav>
   </details>
+  <button class="abrir-procura" type="button" aria-label="{{pq_abrir}}" title="{{pq_abrir}} (Ctrl K)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
   <details class="linguas escolha-lingua">
     <summary aria-label="{{lingua}}: {{lingua_atual}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>{{l}}</span></summary>
     <div class="lista-linguas">{{linguas}}</div>
@@ -55,7 +56,7 @@
       <p>{{abertura}}</p>
       <p class="acoes">
         <a class="botao" href="https://discord.com/oauth2/authorize?client_id=1585325992115970050&amp;scope=bot+applications.commands&amp;permissions=52224">{{adicionar_longo}}</a>
-        <a class="botao claro vidro liquido" href="#configurar">{{ver_como}}</a>
+        <a class="botao claro vidro liquido" href="#noite">{{ver_como}}</a>
       </p>
       <p class="sugestao" hidden></p>
     </div>
@@ -66,7 +67,32 @@
     </div>
   </section>
 
-  <section id="aovivo" class="faixa" data-camara="20,-30,150,.5,-.25,.5">
+  <section id="noite" class="faixa">
+    <h2>{{n_h}}</h2>
+    <p>{{n_1}}</p>
+    <div class="historia">
+      <ol class="cenas">{{cenas}}</ol>
+      <div class="palco" aria-hidden="true">
+        <p class="hora"></p>
+        <div class="moldura vidro"><div class="discord">
+          <div class="canal"><b>{{canal_guerra}}</b><span class="pontos"></span></div>
+          <div class="mensagens"></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dados" class="faixa" data-camara="-60,-60,210,.6,-.4,.36">
+    <h2>{{d_h}}</h2>
+    <p>{{d_1}}</p>
+    <div class="vias vidro">
+      <fieldset class="fichas segmentos" hidden><legend class="fora-do-ecra">{{d_que}}</legend>{{vias_que}}</fieldset>
+      {{vias}}
+    </div>
+    <ul class="nunca"><li>{{d_n1}}</li><li>{{d_n2}}</li><li>{{d_n3}}</li></ul>
+  </section>
+
+  <section id="aovivo" class="faixa" data-camara="20,-30,150,.5,-.25,.39">
     <h2>{{vivo_h}}</h2>
     <p>{{vivo_1}}</p>
     <div class="demo-vivo">
@@ -89,7 +115,7 @@
     </div>
   </section>
 
-  <section id="chegadas" class="faixa" data-camara="14,22,118,.62,-.12,.7">
+  <section id="chegadas" class="faixa" data-camara="14,22,118,.62,-.12,.55">
     <h2>{{ch_h}}</h2>
     <p>{{ch_1}}</p>
     <div class="demo-colar" hidden>
@@ -117,7 +143,7 @@
     </div>
   </section>
 
-  <section id="script" class="faixa" data-camara="30,48,170,.6,.2,.38">
+  <section id="script" class="faixa" data-camara="30,48,170,.6,.2,.30">
     <h2>{{s_h}}</h2>
     <p>{{s_1}}</p>
     <div class="provar" id="provar" hidden>
@@ -156,7 +182,7 @@
     </div>
   </section>
 
-  <section id="tribo" class="faixa" data-camara="-30,40,160,.55,.35,.42">
+  <section id="tribo" class="faixa" data-camara="-30,40,160,.55,.35,.33">
     <h2>{{tr_h}}</h2>
     <p>{{tr_1}}</p>
     <div class="demo-vivo">
@@ -176,7 +202,7 @@
     </div>
   </section>
 
-  <section id="configurar" class="faixa" data-camara="-70,-5,190,.5,.5,.5">
+  <section id="configurar" class="faixa" data-camara="-70,-5,190,.5,.5,.39">
     <h2>{{conf_h}}</h2>
     <p>{{conf_1}}</p>
     <div class="demo-config">
@@ -188,7 +214,7 @@
     </div>
   </section>
 
-  <section id="comandos" class="cheia" data-camara="95,45,230,.75,-.55,.42">
+  <section id="comandos" class="cheia" data-camara="95,45,230,.75,-.55,.33">
     <div class="faixa">
       <h2>{{cmd_h}}</h2>
       <p>{{cmd_1}}</p>
@@ -199,7 +225,7 @@
     </div>
   </section>
 
-  <section id="metricas" class="faixa" data-camara="0,95,180,.42,.25,.5">
+  <section id="metricas" class="faixa" data-camara="0,95,180,.42,.25,.39">
     <h2>{{met_h}}</h2>
     <p>{{met_1}}</p>
     <div class="oficina vidro" hidden>
@@ -221,7 +247,7 @@
     </div>
   </section>
 
-  <section id="ataques" class="cheia" data-camara="65,-90,170,.45,-.9,.5">
+  <section id="ataques" class="cheia" data-camara="65,-90,170,.45,-.9,.39">
     <div class="faixa dividida">
       <div class="calculadora vidro">
         <h2>{{guerra_h}}</h2>
@@ -248,12 +274,19 @@
     </div>
   </section>
 
-  <section id="guia" class="faixa" data-camara="-95,40,250,.65,.7,.45">
+  <section id="guia" class="faixa" data-camara="-95,40,250,.65,.7,.35">
     <h2>{{guia_h}}</h2>
     <div class="tarefas vidro">{{tarefas}}</div>
   </section>
 
-  <section id="lista" class="cheia" data-camara="0,0,300,.9,.2,.35">
+  <section id="siglas" class="faixa" data-camara="40,60,220,.6,-.3,.36">
+    <h2>{{g_h}}</h2>
+    <p>{{g_1}}</p>
+    <div class="combate vidro">{{combate}}</div>
+    <dl class="siglas">{{siglas}}</dl>
+  </section>
+
+  <section id="lista" class="cheia" data-camara="0,0,300,.9,.2,.27">
     <div class="faixa">
       <h2>{{m_comandos}}</h2>
       <p>{{comandos_1}}</p>
@@ -263,21 +296,17 @@
     </div>
   </section>
 
-  <section id="comparar" class="faixa" data-camara="-40,-60,260,.7,-.5,.35">
+  <section id="comparar" class="faixa" data-camara="-40,-60,260,.7,-.5,.27">
     <h2>{{cmp_h}}</h2>
     <p>{{cmp_1}}</p>
     <div class="lado-a-lado vidro">{{comparacao}}</div>
     <p class="nota">{{cmp_nota}} <a href="https://zyiks.github.io/twiz/">TWiz</a>, <a href="https://tw-tools.pl/en/discord-bot">TW Tools</a>, <a href="https://twactics.com/discord-bot">Twactics</a>.</p>
   </section>
 
-  <section id="perguntas" class="faixa dividida" data-camara="60,20,340,.8,-.2,.4">
+  <section id="perguntas" class="faixa dividida" data-camara="60,20,340,.8,-.2,.31">
     <div class="perguntas vidro">
       <h2>{{perguntas}}</h2>
-      <details><summary>{{q1}}</summary><p>{{r1}}</p></details>
-      <details><summary>{{q2}}</summary><p>{{r2}}</p></details>
-      <details><summary>{{q3}}</summary><p>{{r3}}</p></details>
-      <details><summary>{{q4}}</summary><p>{{r4}}</p></details>
-      <details><summary>{{q5}}</summary><p>{{r5}}</p></details>
+      {{faq}}
     </div>
     <div class="mundos">
       <h2>{{mundos_h}}</h2>
@@ -300,6 +329,14 @@
   <button type="button" class="fechar">{{fechar_mapa}}</button>
 </div>
 
+<dialog class="procurador" aria-label="{{pq_abrir}}">
+  <form method="dialog">
+    <input type="search" role="combobox" aria-expanded="true" aria-controls="achados" aria-label="{{pq_campo}}" placeholder="{{pq_campo}}" autocomplete="off" spellcheck="false">
+    <button type="submit" value="fechar">{{pq_fechar}}</button>
+  </form>
+  <ul id="achados" role="listbox" aria-label="{{pq_abrir}}"></ul>
+  <p class="nada" role="status" hidden>{{pq_nada}}</p>
+</dialog>
 
 <footer><p class="faixa">{{rodape}}</p></footer>
 

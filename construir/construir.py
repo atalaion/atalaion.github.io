@@ -20,8 +20,12 @@ COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'corre
             ('c_tribo', ['operacao', 'reserva', 'apoio', 'mensagem']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
 # o que acontece sem comando: nome ('=' é um texto do bot) e explicação
-SECCOES = [('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('tribo', 'm_tribo'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'), ('metricas', 'm_metricas'),
-           ('ataques', 'm_guerra'), ('guia', 'm_guia'), ('comparar', 'm_comparar')]
+SECCOES = [('dados', 'm_como'), ('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas'), ('tribo', 'm_tribo'), ('configurar', 'm_demo'), ('comandos', 'm_comandos'),
+           ('guia', 'm_guia'), ('comparar', 'm_comparar')]
+# a noite de guerra: hora, vista do mapa, secção onde se experimenta e cor do clarão no mapa
+CENAS = [('20:12', '60,-55,120,.55,-.5,.6', 'aovivo', '#eb6263'), ('20:15', '10,20,105,.6,-.15,.6', 'chegadas', '#eb6263'), ('20:21', '-35,45,125,.5,.25,.6', 'tribo', '#7cc0ff'),
+         ('20:40', '-75,-10,150,.55,.6,.6', 'tribo', '#dcc59c'), ('22:45', '10,20,85,.7,.1,.7', 'chegadas', '#eb6263'), ('08:00', '0,0,330,.85,.3,.75', 'comandos', '#dcc59c')]
+VIAS = {'da': 'aovivo', 'db': 'chegadas', 'dc': 'script'}
 AUTOMATICO = [('a_conquistas', 'a1'), ('=🛡️ Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
 # Atalaion, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
 COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-', '19 s-ss', '23 s--s']),
@@ -207,6 +211,46 @@ def pagina(l):
                 + ''.join(variante(c, v) for v in c['v']) + '</div></details>')
 
     raiz = '' if l == 'pt' else '../'
+
+    def mensagem(titulo, cor, corpo, antes='', depois=''):
+        return (f'<div class="msg"><img class="cara" src="{raiz}img/atalaion.png" width="40" height="40" alt=""><div><p class="quem"><b>Atalaion</b> <span class="app">APP</span></p>'
+                + (f'<p>{antes}</p>' if antes else '') + f'<div class="embed" style="--c:{cor}"><h4>{titulo}</h4>{corpo}</div>{depois}</div></div>')
+
+    def cena(n):
+        pessoa = lambda x: f'<span class="mencao">@{x}</span>'
+        defesa = pessoa(do_bot('Defesa'))
+        milhar = lambda x: re.sub(r'(?<=\d)(?=(\d{3})+$)', {'en': ',', 'de': '.', 'it': '.', 'nl': '.'}.get(l, ' '), str(x))
+        de = do_bot('de')
+        def linha(falta, quem, onde, unidade, perto=False):
+            return (f'<li{" class=quase" if perto else ""}><b class="conta-regressiva">{falta}</b><span><strong>{quem}</strong> {onde}<i>{unidade}</i></span></li>')
+        lenta = lambda *us: do_bot('{0} ou mais lenta').replace('{0}', '/'.join(do_bot(u) for u in us))
+        barra = lambda nome, v, total: f'<div class="medidor" style="--w:{v / total}"><span>{nome}</span><i></i><b>{milhar(v)}</b></div>'
+        chegar = do_bot('⚔️ Ataques a chegar')
+        return [
+            lambda: mensagem(do_bot('🔴 Perdas'), '#eb6263', '<p>' + do_bot('{0} conquistou {1} a {2}').replace('{0}', f'<strong>Soeiro</strong> {de} <strong>CORVO</strong>')
+                             .replace('{1}', '<strong>512|467</strong>').replace('{2}', f'<strong>Viriato</strong> {de} <strong>LOBOS</strong>') + '</p>', defesa),
+            lambda: mensagem(f'{chegar} (3) · {mundo}', '#eb6263', '<div class="alvo"><p>🎯 498|503</p><ul>'
+                             + linha('0:41:09', 'Martim', '505|486', lenta('Batedor')) + linha('1:52:30', 'Aldonça', '494|505', lenta('Aríete', 'Catapulta'))
+                             + linha('2:45:12', 'Soeiro', '502|506', do_bot('Nobre')) + '</ul></div>'),
+            lambda: mensagem(do_bot('Apoio para {0}').replace('{0}', '498|503'), '#338ced', f'<p>{do_bot("Pedido por {0}").replace("{0}", pessoa("Viriato"))} · {do_bot("Até {0}").replace("{0}", "22:50")}</p>'
+                             + barra(f'{milhar(14500)} / {milhar(20000)}', 14500, 20000).replace(f'<b>{milhar(14500)}</b>', '<b>73%</b>')
+                             + f'<p>{do_bot("Já enviaram")}: {pessoa("Brites")} {milhar(8000)}, {pessoa("Fuas")} {milhar(6500)}</p>',
+                             depois=f'<div class="comandos-msg"><span class="bom">{do_bot("Enviei apoio")}</span></div>'),
+            lambda: mensagem('⚔️ ' + do_bot('Operação'), '#e08a3c', f'<p>{t("tr_op")}</p><p><b>23:30</b></p><div class="colunas"><p><b>✅ {do_bot("Vou")} (4)</b><br>'
+                             + ' '.join(map(pessoa, ('Viriato', 'Brites', 'Fuas', 'Geraldo'))) + f'</p><p><b>❔ {do_bot("Talvez")} (1)</b><br>{pessoa("Mécia")}</p></div>',
+                             depois=f'<div class="comandos-msg"><span class="bom">{do_bot("Vou")}</span><span>{do_bot("Talvez")}</span><span>{do_bot("Não posso")}</span></div>'),
+            lambda: mensagem(do_bot('⏰ Está quase a chegar'), '#eb6263', '<div class="alvo"><p>🎯 498|503</p><ul>' + linha('0:15:00', 'Soeiro', '502|506', do_bot('Nobre'), True) + '</ul></div>',
+                             f'{pessoa("Viriato")} {defesa}'),
+            lambda: mensagem(do_bot('Resumo diário'), '#338ced', f'<img class="grafico" src="{raiz}img/{l}/saldo.webp" width="1600" height="948" loading="lazy" alt="{do_bot("Saldo de aldeias por tribo")}">'),
+        ][n]()
+
+    def via(k):
+        origem = {'da': '<path d="M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 6c0 2 16 2 16 0M4 12c0 2 16 2 16 0"/>', 'db': '<path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8 12h8M8 16h5"/>',
+                  'dc': '<path d="M3 5h18v14H3zM3 9h18M9 12l-2 2 2 2M14 12l2 2-2 2"/>'}[k]
+        return (f'<article id="{k}"><h3>{t(k)}</h3><div class="percurso" aria-hidden="true"><div><svg viewBox="0 0 24 24">{origem}</svg><b>{t(k + "_o")}</b></div><i></i>'
+                f'<div><img src="{raiz}img/atalaion.png" width="84" height="84" alt=""><b>Atalaion</b></div><i></i><div><svg viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></svg><b>{t("d_canal")}</b></div></div>'
+                '<dl>' + ''.join(f'<div><dt>{t(f"d_l{n}")}</dt><dd>{t(f"{k}_{n}")}</dd></div>' for n in range(1, 5)) + f'</dl><p><a href="#{VIAS[k]}">{t("n_ver")}</a></p></article>')
+
     endereco = lambda x: SITE + ('' if x == 'pt' else x + '/')
     daqui = lambda x: raiz + ('' if x == 'pt' else x + '/') or './'
     partes = {
@@ -235,6 +279,13 @@ def pagina(l):
             f'<a href="{raiz}img/{l}/{g}.webp"><img class="grafico" src="{raiz}img/{l}/{g}.webp" width="1600" height="{a}" loading="lazy" alt="'
             f'{html.escape(re.sub("<[^>]+>", "", t("f_" + g)))}"></a></div></div></div></figure>'
             for i, (g, a, c, o) in enumerate(GRAFICOS)),
+        'cenas': ''.join(f'<li class="cena" data-camara="{c}" data-cor="{cor}" data-hora="{h}"><time>{h}</time><h3>{t(f"n{n}_h")}</h3><p>{t(f"n{n}")}</p>'
+                         f'<p><a href="#{s}">{t("n_ver")}</a></p><div class="moldura vidro"><div class="discord">{cena(n - 1)}</div></div></li>' for n, (h, c, s, cor) in enumerate(CENAS, 1)),
+        'canal_guerra': textos['canais'][l].split(',')[1],
+        'vias': ''.join(map(via, VIAS)), 'vias_que': ''.join(f'<label><input type="radio" name="via" value="{k}"{" checked" if k == "da" else ""}>{t(k)}</label>' for k in VIAS),
+        'combate': ''.join(f'<div><p>{t(a)}</p><h3>{quem}</h3><b>{s}</b><p>{t("g_" + s.lower())}</p></div>' for a, quem, s in (('g_a', 'Soeiro', 'ODA'), ('g_d', 'Viriato', 'ODD'), ('g_s', 'Brites', 'ODS'))),
+        'siglas': ''.join(f'<div><dt>{t(f"gl{n}")}</dt><dd>{t(f"gl{n}t")}</dd></div>' for n in range(1, 7)),
+        'faq': ''.join(f'<details name="faq"><summary>{t(f"q{n}")}</summary><p>{t(f"r{n}")}</p></details>' for n in (6, 1, 8, 7, 2, 3, 9, 10, 5, 4, 11)),
         'passos': ''.join(f'<li><h3>{t(f"e{n}")}</h3><p>{t(f"e{n}t")}</p></li>' for n in range(5)),
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
@@ -246,7 +297,7 @@ def pagina(l):
         'unidades': ''.join(f'<tr data-minutos="{m}"><th scope="row">{", ".join(do_bot(u) for u in us)}</th><td></td><td></td></tr>'
                             for m, us in UNIDADES),
         'json': json.dumps(
-            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas', 'tr_op', 'tr_tu', 'tr_msg')}
+            {k: textos[k][l] for k in ('tomou', 'barbara', 'outra', 'pode', 'nenhuma', 'mal', 'ainda', 'canais', 'met_erro', 'copiado', 'pausar', 'continuar', 'vivo_vazio', 'ch_vazio', 'ch_cab', 'ch_ataque', 'ch_linhas', 'tr_op', 'tr_tu', 'tr_msg', 'pq_sec', 'pq_sigla', 'm_comandos', 'guia_h', 'perguntas')}
             | {'script': DO_SCRIPT[l], 'dominio': DOMINIO[l], 'mundo': mundo}
             | {'valores': {k: v.split() for k, v in VALORES.items()},
                'ficheiro': opcao('ficheiro'),
@@ -275,7 +326,7 @@ def pagina(l):
 for l in LINGUAS:
     pagina(l)
 usadas = set(re.findall(r'\{\{(\w+)\}\}', modelo)) | set(re.findall(r"""['"](\w+)['"]""", pathlib.Path(__file__).read_text('utf8')))
-sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d|t\dp)', k)]
+sobram = [k for k in textos if k not in usadas and not re.fullmatch(r'(esta|f_\w+|k\d+|e\d|e\dt|t\d|t\dp|n\d|n\d_h|[qr]\d+|gl\dt?|d\w_\w|d_l\d|g_od\w|m_metricas|m_guerra)', k)]
 if sobram:
     print('textos sem uso:', ', '.join(sobram))
 print(len(LINGUAS), 'páginas;', sum(n for _, n in MERCADOS), 'mundos')

@@ -212,6 +212,114 @@ if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) =>
     const a = links.get(e.target.id);
     if (!a) return;
     if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    const nav = a.parentElement, agora = nav.querySelector('[aria-current]');
+    nav.style.setProperty('--ve', agora ? 1 : 0);
+    if (agora) { nav.style.setProperty('--x', `${agora.offsetLeft}px`); nav.style.setProperty('--l', `${agora.offsetWidth}px`); }
   }), { rootMargin: '-45% 0px -54% 0px' });
   document.querySelectorAll('main > section[id]').forEach((s) => o.observe(s));
+}
+
+/* ---- Uma noite de guerra: a cena a meio do ecrã manda na hora, no canal e no mapa ---- */
+{
+  const historia = document.querySelector('.historia'), cenas = [...historia.querySelectorAll('.cena')];
+  const hora = historia.querySelector('.hora'), canal = historia.querySelector('.palco .mensagens'), pontos = historia.querySelector('.pontos');
+  const minutos = (h) => { const [a, b] = h.split(':').map(Number); return (a < 12 ? a + 24 : a) * 60 + b; }; // depois da meia-noite é o dia seguinte
+  const escrever = (m) => { hora.textContent = `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`; };
+  const mensagens = cenas.map((c) => { const m = c.querySelector('.msg').cloneNode(true); m.hidden = true; m.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); return m; });
+  let relogio = minutos(cenas[0].dataset.hora), pedido = 0, atual = -1;
+  canal.append(...mensagens);
+  pontos.append(...cenas.map(() => document.createElement('i')));
+  const ir = (n) => {
+    if (n === atual) return;
+    const avancou = n > atual, de = relogio, ate = minutos(cenas[n].dataset.hora), inicio = performance.now();
+    atual = n;
+    cenas.forEach((c, i) => { c.classList.toggle('agora', i === n); mensagens[i].hidden = i > n; pontos.children[i].classList.toggle('feito', i <= n); });
+    cancelAnimationFrame(pedido);
+    const andar = (t) => {
+      const p = semMovimento.matches ? 1 : Math.min(1, (t - inicio) / 900);
+      relogio = de + (ate - de) * (1 - (1 - p) ** 3); escrever(relogio);
+      if (p < 1) pedido = requestAnimationFrame(andar);
+    };
+    pedido = requestAnimationFrame(andar);
+    if (avancou && cena && !semMovimento.matches) clarões.push({ x: camara.x, z: camara.z, c: rgb(cenas[n].dataset.cor), inicio: performance.now(), r: 55 });
+  };
+  const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) ir(cenas.indexOf(e.target)); }), { rootMargin: '-50% 0px -50% 0px' });
+  cenas.forEach((c) => o.observe(c));
+  historia.classList.add('com-palco');
+  escrever(relogio); ir(0);
+}
+
+/* ---- De onde vêm os dados: um caminho de cada vez ---- */
+{
+  const vias = document.querySelector('.vias'), escolhas = [...vias.querySelectorAll('[name=via]')];
+  const mostrar = () => escolhas.forEach((e) => { document.getElementById(e.value).hidden = !e.checked; });
+  vias.querySelector('fieldset').hidden = false; vias.classList.add('uma');
+  escolhas.forEach((e) => e.addEventListener('change', mostrar));
+  mostrar();
+}
+
+/* ---- Procurar em tudo: secções, como fazer, siglas, perguntas e comandos ---- */
+{
+  const janela = document.querySelector('.procurador'), abrir = document.querySelector('.abrir-procura');
+  const campo = janela.querySelector('input'), lista = janela.querySelector('ul'), nada = janela.querySelector('.nada');
+  const simples = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l');
+  const limpo = (e) => (e?.textContent || '').replace(/\s+/g, ' ').trim();
+  let tudo, achados = [], escolhido = 0;
+
+  const juntar = () => {
+    const r = [], por = (tipo, e, nome, texto) => r.push({ tipo, e, nome: limpo(nome), texto: limpo(texto), n: simples(limpo(nome)), t: simples(limpo(texto)) });
+    document.querySelectorAll('main > section[id]').forEach((s) => por(T.pq_sec, s, s.querySelector('h2'), s.querySelector('h2 ~ p')));
+    document.querySelectorAll('.tarefas details').forEach((d) => por(T.guia_h, d, d.firstElementChild, d.lastElementChild));
+    document.querySelectorAll('.combate > div').forEach((d) => por(T.pq_sigla, d, d.querySelector('b'), d.lastElementChild));
+    document.querySelectorAll('.siglas > div').forEach((d) => por(T.pq_sigla, d, d.firstElementChild, d.lastElementChild));
+    document.querySelectorAll('.perguntas details').forEach((d) => por(T.perguntas, d, d.firstElementChild, d.lastElementChild));
+    document.querySelectorAll('.cmd').forEach((d) => por(T.m_comandos, d, d.querySelector('b'), d.querySelector('summary span')));
+    return r;
+  };
+  const marcar = (n) => {
+    escolhido = (n + achados.length) % achados.length;
+    [...lista.children].forEach((l, i) => l.setAttribute('aria-selected', i === escolhido));
+    lista.children[escolhido]?.scrollIntoView({ block: 'nearest' });
+    if (achados.length) campo.setAttribute('aria-activedescendant', `achado${escolhido}`); else campo.removeAttribute('aria-activedescendant');
+  };
+  const procurar = () => {
+    tudo ||= juntar();
+    const palavras = simples(campo.value).split(/\s+/).filter(Boolean);
+    const valor = (x) => palavras.reduce((s, p) => {
+      if (!s) return 0;
+      const v = x.n.replace('/', '').startsWith(p.replace('/', '')) ? 6 : x.n.includes(p) ? 4 : x.t.includes(p) ? 1 : 0;
+      return v && s + v;
+    }, 1);
+    achados = palavras.length ? tudo.map((x) => [valor(x), x]).filter(([v]) => v).sort((a, b) => b[0] - a[0]).slice(0, 12).map(([, x]) => x) : tudo.filter((x) => x.tipo === T.pq_sec);
+    lista.replaceChildren(...achados.map((x, i) => {
+      const l = document.createElement('li'), partes = [['b', x.nome], ['small', x.tipo], ['span', x.texto]].map(([n, t]) => Object.assign(document.createElement(n), { textContent: t }));
+      l.id = `achado${i}`; l.setAttribute('role', 'option'); l.append(...partes);
+      l.addEventListener('click', () => ir(x)); l.addEventListener('pointermove', () => { if (escolhido !== i) marcar(i); });
+      return l;
+    }));
+    lista.scrollTop = 0; lista.hidden = !achados.length; nada.hidden = !!achados.length; marcar(0);
+  };
+  function ir({ e }) {
+    janela.close();
+    if (e.matches('.cmd') && document.getElementById('procura').value) { const p = document.getElementById('procura'); p.value = ''; p.dispatchEvent(new Event('input')); }
+    if (e.tagName === 'DETAILS') e.open = true;
+    const foco = e.tagName === 'DETAILS' ? e.firstElementChild : e.querySelector('h2') || e;
+    if (foco.tagName !== 'SUMMARY') foco.tabIndex = -1;
+    foco.focus({ preventScroll: true });
+    e.scrollIntoView({ block: e.tagName === 'SECTION' ? 'start' : 'center' });
+    if (e.tagName !== 'SECTION') { e.classList.remove('achado'); void e.offsetWidth; e.classList.add('achado'); }
+  }
+  const mostrar = () => { if (janela.open || document.documentElement.classList.contains('a-explorar')) return; campo.value = ''; janela.showModal(); procurar(); campo.focus(); };
+  abrir.hidden = false;
+  abrir.addEventListener('click', mostrar);
+  campo.addEventListener('input', procurar);
+  campo.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); janela.close(); } // à primeira, mesmo com texto escrito
+    else if (e.key === 'Enter') { e.preventDefault(); if (achados.length) ir(achados[escolhido]); }
+    else if (achados.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); marcar(escolhido + (e.key === 'ArrowDown' ? 1 : -1)); }
+  });
+  janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
+  addEventListener('keydown', (e) => {
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !e.target.closest('input, textarea, select'))) { e.preventDefault(); mostrar(); }
+  });
 }

@@ -1951,6 +1951,24 @@
    "it": "Gli attacchi arrivano in questo canale. Non mostrare il codice a nessuno: chi ce l’ha scrive qui a tuo nome. Il precedente non funziona più.",
    "pl": "Ataki trafiają na ten kanał. Nikomu nie pokazuj kodu: kto go ma, pisze tu w twoim imieniu. Poprzedni już nie działa.",
    "nl": "De aanvallen komen in dit kanaal. Laat de code aan niemand zien: wie hem heeft, schrijft hier namens jou. De vorige werkt niet meer."
+  },
+  "⏰ Está quase a chegar": {
+   "en": "⏰ About to land",
+   "es": "⏰ Está a punto de llegar",
+   "fr": "⏰ Arrivée imminente",
+   "de": "⏰ Schlägt gleich ein",
+   "it": "⏰ Sta per arrivare",
+   "pl": "⏰ Zaraz wejdzie",
+   "nl": "⏰ Bijna binnen"
+  },
+  "Saldo de aldeias por tribo": {
+   "en": "Village balance by tribe",
+   "es": "Saldo de aldeas por tribu",
+   "fr": "Solde de villages par tribu",
+   "de": "Dörfersaldo nach Stamm",
+   "it": "Saldo villaggi per tribù",
+   "pl": "Bilans wiosek według plemienia",
+   "nl": "Dorpensaldo per stam"
   }
  }
 }
