@@ -26,7 +26,7 @@ SECCOES = [('dados', 'm_como'), ('aovivo', 'm_vivo'), ('chegadas', 'm_chegadas')
 CENAS = [('20:12', '60,-55,120,.55,-.5,.6', 'aovivo', '#d4524e'), ('20:15', '10,20,105,.6,-.15,.6', 'chegadas', '#d4524e'), ('20:21', '-35,45,125,.5,.25,.6', 'tribo', '#7cc0ff'),
          ('20:40', '-75,-10,150,.55,.6,.6', 'tribo', '#dcc59c'), ('22:45', '10,20,85,.7,.1,.7', 'chegadas', '#d4524e'), ('08:00', '0,0,330,.85,.3,.75', 'comandos', '#dcc59c')]
 VIAS = {'da': 'aovivo', 'db': 'chegadas', 'dc': 'script'}
-AUTOMATICO = [('a_conquistas', 'a1'), ('=Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
+AUTOMATICO = [('a_conquistas', 'a1'), ('=Sob ataque', 'a2'), ('=Resumo diário', 'a3'), ('=Relatório semanal', 'a3s'), ('=Mensagens marcadas', 'a6'), ('=Ver aldeias', 'a4'), ('=Ver relatório', 'a5')]
 # Atalaion, TWiz, TW Tools, Twactics, segundo a documentação pública em 2026-12-26: s sim, - não encontrado, w só no site, c com um clique
 COMPARACAO = [('cg1', ['1 ssss', '2 ss-w', '3 s-s-', '4 ss-w', '5 sssw', '6 sss-', '7 ss--', '8 818-', '9 sss-', '19 s-ss', '23 s--s']),
               ('cg2', ['21 s---', '22 s---', '10 s---', '11 s---', '12 s---', '13 s---', '14 s-ww', '15 s---']),
@@ -89,7 +89,7 @@ EXEMPLOS_DE = {
     'mensagem criar': ['quando;texto', 'quando=9:00;texto=*;repetir#1', 'quando;texto;antes;cargo;canal'], 'mensagem lista': [''],
     'mensagem pausar': ['numero'], 'mensagem retomar': ['numero'], 'mensagem apagar': ['numero'], 'mensagem dados': [''],
     'vigiar tribo': ['tribo', 'tribo;barbaras=False;internas=False', 'tribo;combates'], 'vigiar jogador': ['jogador', 'jogador;combates'],
-    'vigiar lista': [''], 'vigiar remover': ['alvo'], 'canal': ['mundo', ''], 'diagnostico': ['', 'canal'], 'versao': [''], 'ajuda': [''], 'configurar': ['']}
+    'vigiar zona': ['coordenadas', 'coordenadas;raio=20;barbaras=False'], 'vigiar lista': [''], 'vigiar remover': ['alvo'], 'canal': ['mundo', ''], 'diagnostico': ['', 'canal'], 'versao': [''], 'ajuda': [''], 'configurar': ['']}
 DOMINIO = {'pt': 'tribalwars.com.pt', 'en': 'tribalwars.net', 'es': 'guerrastribales.es', 'fr': 'guerretribale.fr', 'de': 'die-staemme.de',
            'it': 'tribals.it', 'pl': 'plemiona.pl', 'nl': 'tribalwars.nl'}
 
@@ -336,7 +336,7 @@ def pagina(l):
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 11, 8, 9, 2, 3, 4, 5, 6, 7)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 11, 12, 13, 8, 9, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',

@@ -14,6 +14,8 @@
   const CONFIGURAR = B['/configurar'];
   const MARCA = Object.keys(B).find((k) => k.startsWith('Marca o que queres ver'));
   const DIZ = Object.keys(B).find((k) => k.startsWith('Diz-me que tribos'));
+  const SEMANA = Object.keys(B).find((k) => k.startsWith('Uma vez por semana escrevo'));
+  const DIAS = ['Às segundas', 'Às terças', 'Às quartas', 'Às quintas', 'Às sextas', 'Aos sábados', 'Aos domingos'];
   const PARTES = ['Mapa da zona', 'Pontos da aldeia', 'Pontos de jogadores e tribos', 'Conquistas seguidas em 24 h', 'Cartão grande para uma só conquista', 'Som da notificação'];
   const lingua = document.documentElement.lang.slice(0, 2);
   let s;
@@ -42,6 +44,7 @@
   };
   const tribos = () => s.tribos.length ? s.tribos.join(', ') : B['todas as tribos'];
   const aliancas = () => s.aliados.length || s.inimigos.length ? ['aliados', 'inimigos'].map((x, n) => `${B[['Aliados', 'Inimigos'][n]]}: ${s[x].join(', ') || '-'}`).join(' · ') : B['por definir'];
+  const semanal = () => s.semanal ? `${B[DIAS[s.semanal - 1]]}, ${(s.hora || '8').padStart(2, '0')}:00` : B['desligado'];
   const horas = () => s.hora === '' ? B['desligado'] : f('todos os dias às {0}', `${s.hora.padStart(2, '0')}:00`);
 
   const ir = (ecra, aviso = '') => { s.ecra = ecra; s.aviso = aviso; mostrar(true); };
@@ -74,6 +77,8 @@
     },
     resumo: () => cartao(B['Resumo diário'], p(B['Uma vez por dia escrevo no canal quem mais subiu e o saldo das tribos. A que horas?']), [
       [menu(B['Resumo diário'], [['', B['Não enviar']], ...Array.from({ length: 24 }, (_, h) => [String(h), `${String(h).padStart(2, '0')}:00`])], s.hora, (v) => { s.hora = v; })], fim()]),
+    semanal: () => cartao(B['Relatório semanal'], p(f(SEMANA, `${(s.hora || '8').padStart(2, '0')}:00`, B['Alianças']).replaceAll('**', '')), [
+      [menu(B['Relatório semanal'], [['', B['Não enviar']], ...DIAS.map((d, n) => [String(n + 1), B[d]])], s.semanal, (v) => { s.semanal = v; mostrar(true, true); })], fim()]),
     aspeto: () => {
       const g = el('fieldset');
       g.setAttribute('aria-label', B['Aspeto dos avisos']);
@@ -93,14 +98,23 @@
     },
     painel: () => {
       const d = el('dl');
-      [['Mundo', s.mundo], ['Canal dos avisos', `#${s.canal} ✅`], ['Tribos', tribos()], ['Alianças', aliancas()], ['Resumo diário', horas()],
+      [['Mundo', s.mundo], ['Canal dos avisos', `#${s.canal} ✅`], ['Tribos', tribos()], ['Alianças', aliancas()], ['Resumo diário', horas()], ['Relatório semanal', semanal()],
         ['Que conquistas avisar', [B['entre jogadores'], B['bárbaras'], B['internas']].join(', ')],
         ['Aspeto dos avisos', s.sem.length ? f('tudo menos: {0}', s.sem.map((x) => B[x]).join(', ')) : B['tudo']], ['Quem chamar nas perdas', B['ninguém']]]
         .forEach(([k, v]) => d.append(el('div', {}, el('dt', { textContent: B[k] + ': ' }), el('dd', { textContent: v }))));
       return cartao(B['Configuração deste servidor'], [...(s.aviso ? p(s.aviso) : []), d], [
-        [menu(B['O que queres mudar?'], [['mundo', B['Mundo']], ['canal', B['Canal dos avisos']], ['tribos', B['Tribos']], ['aliancas', B['Alianças']], ['resumo', B['Resumo diário']], ['aspeto', B['Aspeto dos avisos']]], null, (v) => ir(v))],
+        [menu(B['O que queres mudar?'], [['mundo', B['Mundo']], ['canal', B['Canal dos avisos']], ['tribos', B['Tribos']], ['aliancas', B['Alianças']], ['resumo', B['Resumo diário']], ['semanal', B['Relatório semanal']], ['aspeto', B['Aspeto dos avisos']]], null, (v) => ir(v))],
         [botao(B['Enviar mensagem de teste'], () => { s.testes = 2; ir('painel', f('Escrevi uma mensagem de teste em {0}.', '#' + s.canal)); })]]);
     },
+  };
+  /** O relatório de uma semana inventada, com os lados que se escolheram. */
+  const semana = () => {
+    const nossos = [...s.tribos, ...s.aliados], eles = s.inimigos.length ? s.inimigos.join(', ') : B['outras tribos'];
+    const nos = nossos.length ? nossos.join(', ') : 'LOBOS';
+    const melhores = (quem, l) => el('p', {}, el('b', { textContent: f('Quem mais conquistou: {0}', quem) }), ...l.flatMap(([n, v]) => [el('br'), `${n} `, el('b', { textContent: v })]));
+    return cartao(`${B['A semana']} · ${s.mundo}`, [el('p', { className: 'terra' }, el('strong', { textContent: `${nos} 23 – 14 ${eles}` })),
+      ...[f('Pontos das aldeias tomadas: {0} contra {1}', '161 420', '98 310'), f('Na semana anterior: {0}', '17 – 19'), f('Aldeias bárbaras conquistadas: {0}', 41)].flatMap(p),
+      el('div', { className: 'colunas' }, melhores(nos, [['Viriato', 6], ['Brites', 5], ['Fuas', 3]]), melhores(eles, [['Soeiro', 4], ['Martim', 3], ['Aldonça', 2]]))], [], '#4fae7b');
   };
   /** Um aviso com as partes marcadas: é o que o botão "Ver exemplo" mostra. */
   const exemplo = () => {
@@ -118,7 +132,7 @@
   const teste = () => cartao(B['Alertas ligados'], [...p(f('Este canal vai receber as conquistas do {0}: {1}.', s.mundo, tribos())),
     ...p(f('Resumo diário: {0}', horas()))], [], '#4fae7b');
 
-  const ORDEM = { bemvindo: 0, mundo: 1, canal: 2, tribos: 3, painel: 4, resumo: 4, aspeto: 4, aliancas: 4 };
+  const ORDEM = { bemvindo: 0, mundo: 1, canal: 2, tribos: 3, painel: 4, resumo: 4, aspeto: 4, aliancas: 4, semanal: 4 };
   function mostrar(focar, quieta = false) {
     caixa.classList.toggle('quieta', quieta); // só mudou um pormenor: as mensagens não voltam a entrar
     const n = s.painel ? 4 : ORDEM[s.ecra];
@@ -132,7 +146,7 @@
     // Quem usa o teclado fica no mesmo sítio, mesmo com o ecrã todo novo.
     const lugares = () => [...caixa.querySelectorAll('select, button, input')];
     const antes = lugares().indexOf(document.activeElement), tipo = document.activeElement?.tagName;
-    caixa.replaceChildren(...(s.painel && s.ecra === 'painel' ? [teste()] : []), ecras[s.ecra](), ...(s.ecra === 'aspeto' ? [exemplo()] : []));
+    caixa.replaceChildren(...(s.painel && s.ecra === 'painel' ? [teste()] : []), ecras[s.ecra](), ...(s.ecra === 'aspeto' ? [exemplo()] : s.ecra === 'semanal' && s.semanal ? [semana()] : []));
     if (focar) {
       const l = lugares(), mesmo = l[antes];
       (mesmo && mesmo.tagName === tipo && !mesmo.disabled ? mesmo : l.find((x) => !x.disabled))?.focus({ preventScroll: true });
@@ -140,7 +154,7 @@
   }
   const comecar = () => {
     const pais = { pt: 'tribalwars.com.pt', en: 'tribalwars.net', es: 'guerrastribales.es', fr: 'guerretribale.fr', de: 'die-staemme.de', it: 'tribals.it', pl: 'plemiona.pl', nl: 'tribalwars.nl' }[lingua];
-    s = { ecra: 'bemvindo', pais, mundo: null, canal: null, tribos: [], aliados: [], inimigos: [], sem: [], hora: '8', painel: false, aviso: '' };
+    s = { ecra: 'bemvindo', pais, mundo: null, canal: null, tribos: [], aliados: [], inimigos: [], semanal: '', sem: [], hora: '8', painel: false, aviso: '' };
   };
   document.querySelector('.recomecar').addEventListener('click', () => { comecar(); mostrar(true); });
   comecar(); mostrar(false);

@@ -22,7 +22,7 @@
   "dispersao": "Compara os jogadores em duas métricas ao mesmo tempo",
   "guerra": "Frente a frente: as aldeias que duas tribos tomam uma à outra",
   "atividade": "A que dias e horas uma tribo ou jogador conquista ou perde",
-  "vigiar": "Segue tribos e jogadores neste canal",
+  "vigiar": "Segue tribos, jogadores e zonas neste canal",
   "canal": "Usa outro mundo nos comandos deste canal",
   "diagnostico": "Vê se está tudo pronto num canal",
   "versao": "Versão do bot e o que há de novo",
@@ -926,14 +926,14 @@
    "pl": "Dzienne podsumowanie: {0}",
    "nl": "Dagelijks overzicht: {0}"
   },
-  "Segue tribos e jogadores neste canal": {
-   "en": "Watch tribes and players in this channel",
-   "es": "Vigila tribus y jugadores en este canal",
-   "fr": "Surveille des tribus et des joueurs dans ce salon",
-   "de": "Beobachtet Stämme und Spieler in diesem Kanal",
-   "it": "Sorveglia tribù e giocatori in questo canale",
-   "pl": "Obserwuj plemiona i graczy na tym kanale",
-   "nl": "Volgt stammen en spelers in dit kanaal"
+  "Segue tribos, jogadores e zonas neste canal": {
+   "en": "Watch tribes, players and areas in this channel",
+   "es": "Vigila tribus, jugadores y zonas en este canal",
+   "fr": "Surveille des tribus, des joueurs et des zones dans ce salon",
+   "de": "Beobachtet Stämme, Spieler und Gebiete in diesem Kanal",
+   "it": "Sorveglia tribù, giocatori e zone in questo canale",
+   "pl": "Obserwuj plemiona, graczy i obszary na tym kanale",
+   "nl": "Volgt stammen, spelers en gebieden in dit kanaal"
   },
   "Seguinte": {
    "en": "Next",
@@ -2140,6 +2140,141 @@
    "it": "Non è nell'elenco",
    "pl": "Nie ma na liście",
    "nl": "Niet in de lijst"
+  },
+  "Relatório semanal": {
+   "en": "Weekly report",
+   "es": "Informe semanal",
+   "fr": "Rapport hebdomadaire",
+   "de": "Wochenbericht",
+   "it": "Rapporto settimanale",
+   "pl": "Raport tygodniowy",
+   "nl": "Weekverslag"
+  },
+  "A semana": {
+   "en": "The week",
+   "es": "La semana",
+   "fr": "La semaine",
+   "de": "Die Woche",
+   "it": "La settimana",
+   "pl": "Tydzień",
+   "nl": "De week"
+  },
+  "outras tribos": {
+   "en": "other tribes",
+   "es": "otras tribus",
+   "fr": "autres tribus",
+   "de": "andere Stämme",
+   "it": "altre tribù",
+   "pl": "inne plemiona",
+   "nl": "andere stammen"
+  },
+  "Pontos das aldeias tomadas: {0} contra {1}": {
+   "en": "Points of the villages taken: {0} against {1}",
+   "es": "Puntos de los pueblos tomados: {0} contra {1}",
+   "fr": "Points des villages pris : {0} contre {1}",
+   "de": "Punkte der eroberten Dörfer: {0} gegen {1}",
+   "it": "Punti dei villaggi presi: {0} contro {1}",
+   "pl": "Punkty zdobytych wiosek: {0} do {1}",
+   "nl": "Punten van de veroverde dorpen: {0} tegen {1}"
+  },
+  "Na semana anterior: {0}": {
+   "en": "The week before: {0}",
+   "es": "La semana anterior: {0}",
+   "fr": "La semaine précédente : {0}",
+   "de": "In der Vorwoche: {0}",
+   "it": "La settimana precedente: {0}",
+   "pl": "Tydzień wcześniej: {0}",
+   "nl": "De week ervoor: {0}"
+  },
+  "Aldeias bárbaras conquistadas: {0}": {
+   "en": "Barbarian villages conquered: {0}",
+   "es": "Pueblos bárbaros conquistados: {0}",
+   "fr": "Villages barbares conquis : {0}",
+   "de": "Eroberte Barbarendörfer: {0}",
+   "it": "Villaggi barbari conquistati: {0}",
+   "pl": "Podbite wioski barbarzyńskie: {0}",
+   "nl": "Veroverde barbarendorpen: {0}"
+  },
+  "Quem mais conquistou: {0}": {
+   "en": "Top conquerors: {0}",
+   "es": "Quién más conquistó: {0}",
+   "fr": "Meilleurs conquérants : {0}",
+   "de": "Fleißigste Eroberer: {0}",
+   "it": "Chi ha conquistato di più: {0}",
+   "pl": "Najwięcej podbili: {0}",
+   "nl": "Meeste veroveringen: {0}"
+  },
+  "Às segundas": {
+   "en": "On Mondays",
+   "es": "Los lunes",
+   "fr": "Le lundi",
+   "de": "Montags",
+   "it": "Il lunedì",
+   "pl": "W poniedziałki",
+   "nl": "Op maandag"
+  },
+  "Às terças": {
+   "en": "On Tuesdays",
+   "es": "Los martes",
+   "fr": "Le mardi",
+   "de": "Dienstags",
+   "it": "Il martedì",
+   "pl": "We wtorki",
+   "nl": "Op dinsdag"
+  },
+  "Às quartas": {
+   "en": "On Wednesdays",
+   "es": "Los miércoles",
+   "fr": "Le mercredi",
+   "de": "Mittwochs",
+   "it": "Il mercoledì",
+   "pl": "W środy",
+   "nl": "Op woensdag"
+  },
+  "Às quintas": {
+   "en": "On Thursdays",
+   "es": "Los jueves",
+   "fr": "Le jeudi",
+   "de": "Donnerstags",
+   "it": "Il giovedì",
+   "pl": "W czwartki",
+   "nl": "Op donderdag"
+  },
+  "Às sextas": {
+   "en": "On Fridays",
+   "es": "Los viernes",
+   "fr": "Le vendredi",
+   "de": "Freitags",
+   "it": "Il venerdì",
+   "pl": "W piątki",
+   "nl": "Op vrijdag"
+  },
+  "Aos sábados": {
+   "en": "On Saturdays",
+   "es": "Los sábados",
+   "fr": "Le samedi",
+   "de": "Samstags",
+   "it": "Il sabato",
+   "pl": "W soboty",
+   "nl": "Op zaterdag"
+  },
+  "Aos domingos": {
+   "en": "On Sundays",
+   "es": "Los domingos",
+   "fr": "Le dimanche",
+   "de": "Sonntags",
+   "it": "La domenica",
+   "pl": "W niedziele",
+   "nl": "Op zondag"
+  },
+  "Uma vez por semana escrevo no canal como correu a guerra: aldeias ganhas e perdidas, quem mais se destacou e um mapa. Sai à hora do resumo diário, {0}.\n\nConta as tuas tribos e os aliados contra os inimigos de **{1}**; sem inimigos, conta contra toda a gente.": {
+   "en": "Once a week I post how the war went: villages won and lost, who stood out and a map. It goes out at the time of the daily summary, {0}.\n\nIt counts your tribes and allies against the enemies in **{1}**; with no enemies, it counts against everyone.",
+   "es": "Una vez por semana escribo en el canal cómo fue la guerra: pueblos ganados y perdidos, quién destacó y un mapa. Sale a la hora del resumen diario, {0}.\n\nCuenta tus tribus y los aliados contra los enemigos de **{1}**; sin enemigos, cuenta contra todos.",
+   "fr": "Une fois par semaine, j’écris dans le salon comment s’est passée la guerre : villages gagnés et perdus, qui s’est distingué et une carte. Il part à l’heure du résumé quotidien, {0}.\n\nIl compte tes tribus et les alliés contre les ennemis de **{1}** ; sans ennemis, contre tout le monde.",
+   "de": "Einmal pro Woche schreibe ich in den Kanal, wie der Krieg lief: gewonnene und verlorene Dörfer, wer hervorstach und eine Karte. Er kommt zur Uhrzeit der Tagesübersicht, {0}.\n\nGezählt werden deine Stämme und die Verbündeten gegen die Feinde unter **{1}**; ohne Feinde gegen alle.",
+   "it": "Una volta a settimana scrivo nel canale com’è andata la guerra: villaggi guadagnati e persi, chi si è distinto e una mappa. Esce all’ora del riepilogo giornaliero, {0}.\n\nConta le tue tribù e gli alleati contro i nemici di **{1}**; senza nemici, contro tutti.",
+   "pl": "Raz w tygodniu piszę na kanale, jak poszła wojna: zdobyte i stracone wioski, kto się wyróżnił i mapa. Wychodzi o godzinie dziennego podsumowania, {0}.\n\nLiczy twoje plemiona i sojuszników przeciw wrogom z **{1}**; bez wrogów liczy przeciw wszystkim.",
+   "nl": "Eens per week schrijf ik in het kanaal hoe de oorlog ging: gewonnen en verloren dorpen, wie opviel en een kaart. Het komt op het tijdstip van het dagelijkse overzicht, {0}.\n\nHet telt jouw stammen en bondgenoten tegen de vijanden bij **{1}**; zonder vijanden tegen iedereen."
   }
  }
 }
