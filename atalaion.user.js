@@ -2,7 +2,7 @@
 // @name         Atalaion: ataques e tropas para o Discord
 // @name:en      Atalaion: incomings and troops to Discord
 // @namespace    https://atalaion.github.io/
-// @version      1.1.2
+// @version      1.1.3
 // @description  Envia ao bot Atalaion os ataques a chegar e as tropas das páginas que abrires. As regras do jogo proíbem userscripts: usas por tua conta e risco.
 // @description:en  Sends incoming attacks and troops from the pages you open to the Atalaion bot. The game's rules forbid userscripts: use at your own risk.
 // @homepageURL  https://atalaion.github.io/#script
@@ -68,10 +68,14 @@
 
   const limpo = s => s.replace(/\s+/g, ' ').trim();
   const ALDEIA = /\((\d{1,3}\|\d{1,3})\)(?!.*\(\d{1,3}\|\d{1,3}\))/; // a última, porque o nome da aldeia pode ter outra
-  const HORA = /\d{1,4}:\d\d:\d\d/;
+  const HORAS = /\d{1,4}:\d\d:\d\d(?:[:.]\d{1,3})?/g;
   const FALTA = /^\d{1,4}:\d\d:\d\d$/; // a hora de chegada traz sempre mais qualquer coisa: o dia, os milissegundos
+  const VERSAO = 'atalaion 1.1.3\n'; // para o bot poder dizer que o script é antigo
 
-  /** Uma linha por ataque: nome, aldeia atacada, origem, hora de chegada e quanto falta. */
+  /**
+   * Uma linha por ataque: nome, aldeia atacada, origem e todas as horas da linha. Outros scripts acrescentam colunas com
+   * horas, e o bot fica com o par em que a chegada bate com o que falta. A chave é o que não muda a cada segundo.
+   */
   function lerAtaques(tabela) {
     const linhas = [];
     for (const tr of tabela.querySelectorAll('tr')) {
@@ -80,11 +84,14 @@
       const nome = limpo((celulas[0].querySelector('.quickedit-label') || celulas[0]).textContent).replace(/[()|:]/g, ' ');
       const resto = celulas.slice(1).map(c => limpo(c.textContent));
       const aldeias = resto.map(c => ALDEIA.exec(c)).filter(Boolean);
-      const horas = resto.filter(c => HORA.test(c) && !ALDEIA.test(c));
-      // "Chega em" é a primeira que só tem a contagem, e a chegada vem antes. Outros scripts acrescentam colunas a seguir.
-      const falta = horas.findIndex((h, n) => n > 0 && FALTA.test(h) && !FALTA.test(horas[n - 1]));
-      if (aldeias.length < 2 || falta < 0) continue;
-      linhas.push([nome, `(${aldeias[0][1]})`, `(${aldeias[1][1]})`, horas[falta - 1], horas[falta]].join('\t'));
+      const celulasComHoras = resto.filter(c => !ALDEIA.test(c) && c.match(HORAS));
+      const horas = celulasComHoras.flatMap(c => c.match(HORAS)).slice(0, 12);
+      if (aldeias.length < 2 || horas.length < 2) continue;
+      const quais = [`(${aldeias[0][1]})`, `(${aldeias[1][1]})`];
+      linhas.push({
+        texto: [nome, ...quais, ...horas].join('\t'),
+        chave: [...quais, ...celulasComHoras.filter(c => !FALTA.test(c)).flatMap(c => c.match(HORAS))].join(' ')
+      });
     }
     return linhas;
   }
@@ -164,14 +171,13 @@
   function ataques(outraVez) {
     const linhas = lerAtaques(document.querySelector('#incomings_table'));
     if (!linhas.length) return;
-    // tudo menos quanto falta, que muda a cada segundo
-    const chaves = linhas.map(l => l.split('\t').slice(1, 4).join(' ').replace(/ \D+(?=\d{1,2}:)/, ' '));
+    const chaves = linhas.map(l => l.chave);
     const vistos = new Set(GM_getValue(ENVIADOS, []));
     if (!outraVez && chaves.every(c => vistos.has(c))) {
       mostrar(t('nada'), t('outra'), () => ataques(true));
       return;
     }
-    entregar('ataques', linhas.join('\n'), t('outra'), () => ataques(true), () => GM_setValue(ENVIADOS, chaves));
+    entregar('ataques', VERSAO + linhas.map(l => l.texto).join('\n'), t('outra'), () => ataques(true), () => GM_setValue(ENVIADOS, chaves));
   }
 
   function tropas() {
