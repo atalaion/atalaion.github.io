@@ -2,7 +2,7 @@
 // @name         Atalaion: ataques e tropas para o Discord
 // @name:en      Atalaion: incomings and troops to Discord
 // @namespace    https://atalaion.github.io/
-// @version      1.1.1
+// @version      1.1.2
 // @description  Envia ao bot Atalaion os ataques a chegar e as tropas das páginas que abrires. As regras do jogo proíbem userscripts: usas por tua conta e risco.
 // @description:en  Sends incoming attacks and troops from the pages you open to the Atalaion bot. The game's rules forbid userscripts: use at your own risk.
 // @homepageURL  https://atalaion.github.io/#script
@@ -69,6 +69,7 @@
   const limpo = s => s.replace(/\s+/g, ' ').trim();
   const ALDEIA = /\((\d{1,3}\|\d{1,3})\)(?!.*\(\d{1,3}\|\d{1,3}\))/; // a última, porque o nome da aldeia pode ter outra
   const HORA = /\d{1,4}:\d\d:\d\d/;
+  const FALTA = /^\d{1,4}:\d\d:\d\d$/; // a hora de chegada traz sempre mais qualquer coisa: o dia, os milissegundos
 
   /** Uma linha por ataque: nome, aldeia atacada, origem, hora de chegada e quanto falta. */
   function lerAtaques(tabela) {
@@ -80,8 +81,10 @@
       const resto = celulas.slice(1).map(c => limpo(c.textContent));
       const aldeias = resto.map(c => ALDEIA.exec(c)).filter(Boolean);
       const horas = resto.filter(c => HORA.test(c) && !ALDEIA.test(c));
-      if (aldeias.length < 2 || horas.length < 2) continue;
-      linhas.push([nome, `(${aldeias[0][1]})`, `(${aldeias[1][1]})`, horas[horas.length - 2], horas[horas.length - 1]].join('\t'));
+      // "Chega em" é a primeira que só tem a contagem, e a chegada vem antes. Outros scripts acrescentam colunas a seguir.
+      const falta = horas.findIndex((h, n) => n > 0 && FALTA.test(h) && !FALTA.test(horas[n - 1]));
+      if (aldeias.length < 2 || falta < 0) continue;
+      linhas.push([nome, `(${aldeias[0][1]})`, `(${aldeias[1][1]})`, horas[falta - 1], horas[falta]].join('\t'));
     }
     return linhas;
   }
