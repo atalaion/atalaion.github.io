@@ -32,7 +32,8 @@
   "operacao": "Marca uma operação: cada um diz se vai e é chamado antes da hora",
   "reserva": "Reserva uma aldeia, para ninguém da tribo mandar nobres à mesma",
   "apoio": "Pede apoio para uma aldeia e vê quanto já foi enviado",
-  "mensagem": "Mensagens automáticas: uma vez ou repetidas, com dados do jogo"
+  "mensagem": "Mensagens automáticas: uma vez ou repetidas, com dados do jogo",
+  "estrategia": "Para onde vai um jogador, quem passa quem, frentes e aldeias em risco"
  },
  "textos": {
   "/ajuda": {

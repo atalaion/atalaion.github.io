@@ -16,6 +16,7 @@ MERCADOS = [('tribalwars.com.pt', 9), ('tribalwars.com.br', 11), ('tribalwars.ne
 COMANDOS = [('c_estat', ['tribos', 'tribo', 'jogador', 'comparar', 'top', 'correio']),
             ('c_mundo', ['resumo', 'grafico', 'mapa', 'continentes', 'aldeia']),
             ('c_analise', ['metrica', 'dispersao', 'guerra', 'atividade']),
+            ('c_estrategia', ['estrategia']),
             ('c_guerra', ['chegadas', 'tropas', 'script', 'ataques', 'tempos', 'alvos', 'lembrete', 'relatorio']),
             ('c_tribo', ['operacao', 'reserva', 'apoio', 'mensagem']),
             ('c_admin', ['configurar', 'vigiar', 'canal', 'diagnostico', 'versao', 'ajuda'])]
@@ -36,7 +37,9 @@ TRIBOS = ['LOBOS', 'CORVO', 'FALCÃO', 'MURO', 'FERRO', 'URSO']  # as mesmas de 
 UNIDADES = [(9, ['Batedor']), (10, ['Cavalaria leve', 'Arqueiro a cavalo', 'Paladino']), (11, ['Cavalaria pesada']),
             (18, ['Lanceiro', 'Viking', 'Arqueiro']), (22, ['Espadachim']), (30, ['Aríete', 'Catapulta']), (35, ['Nobre'])]
 # imagem, altura, comando e opções; "=" marca uma fórmula, que muda com a língua
-GRAFICOS = [('ataques', 880, '/ataques', [('horas', '24')]),
+GRAFICOS = [('rumo', 760, '/estrategia rumo', [('jogador', 'Soeiro')]),
+            ('progressao', 840, '/estrategia progressao', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO'), ('tribo3', 'MURO')]),
+            ('ataques', 880, '/ataques', [('horas', '24')]),
             ('guerra', 840, '/guerra', [('tribo1', 'LOBOS'), ('tribo2', 'CORVO')]),
             ('metrica', 880, '/metrica ranking', [('formula', '=(oda + odd) / aldeias'), ('minimo', '5')]),
             ('atividade', 712, '/atividade', [('tribo', 'LOBOS')]),
@@ -83,6 +86,8 @@ EXEMPLOS_DE = {
     'metrica evolucao': ['formula;tribo1;tribo2', 'formula=pontos / aldeias;jogador1;dias=90'],
     'metrica criar': ['nome;formula', 'nome;formula;entre#1;resumo'], 'metrica apagar': ['nome'], 'metrica lista': [''],
     'dispersao': ['horizontal;vertical', 'horizontal;vertical;tribos'], 'guerra': ['tribo1;tribo2', 'tribo1;tribo2;dias=90'],
+    'estrategia rumo': ['jogador', 'jogador;dias=30'], 'estrategia progressao': ['tribo1;tribo2', 'jogador1;jogador2;medida#1'],
+    'estrategia frentes': ['', 'tribo'], 'estrategia risco': ['', 'tribo'], 'estrategia ficha': ['jogador'], 'estrategia alertas': [''],
     'atividade': ['tribo', 'jogador', 'tribo;tipo#1;dias=90'], 'operacao': ['quando;texto', 'quando;texto;cargo'],
     'reserva fazer': ['coordenadas', 'coordenadas;dias=5'], 'reserva lista': [''], 'reserva largar': ['coordenadas'],
     'apoio': ['coordenadas;quantidade', 'coordenadas;quantidade;ate'],
@@ -336,7 +341,7 @@ def pagina(l):
         'script_passos': ''.join(f'<li>{x}</li>' for x in t('s_passos').split('|')),
         'tarefas': ''.join(
             f'<details{" open" if n == 1 else ""}><summary>{t(f"t{n}")}</summary><ol>'
-            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 10, 11, 12, 13, 8, 9, 2, 3, 4, 5, 6, 7)),
+            + ''.join(f'<li>{x}</li>' for x in t(f't{n}p').split('|')) + '</ol></details>' for n in (1, 14, 15, 10, 11, 12, 13, 8, 9, 2, 3, 4, 5, 6, 7)),
         'valores': ''.join(f'<button type="button">{formula(v)}</button>' for v in VALORES if v != 'membros'),
         'exemplos': ''.join(f'<button type="button">{formula(v)}</button>' for v in EXEMPLOS),
         'formula_1': formula(EXEMPLOS[0]), 'cmd_ranking': f'{inteiro("/metrica ranking")} {opcao("formula")}:',
